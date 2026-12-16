@@ -1,0 +1,9 @@
+MASIN SEKILLERI
+===============
+Bu qovluqdaki sekiller proqramda maşın kartlarında gorunur.
+
+Real foto ile evez etmek ucun 2 yol var:
+ 1) Proqramda maşının uzerindeki duzelis (qelem) duymesine basin -> "Sekil sec" -> fotonu secin.
+ 2) Ve ya foto faylini bu qovluga atin ve eyni adla saxlayin (meselen toyota_camry.jpg).
+
+Tovsiye olunan olcu: 1200 x 720 (JPG ve ya PNG).
