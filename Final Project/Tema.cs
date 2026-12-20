@@ -24,6 +24,7 @@ namespace AvtomobilIcaresi
 
         // ---------- Tünd rənglər (menyu, başlıq, qara yazı) ----------
         public static readonly Color Tund = Color.FromArgb(17, 24, 39);
+        public static readonly Color Qara = Color.Black;                           // menyu və başlıq paneli (tünd yox, tam qara)
         public static readonly Color TundHover = Color.FromArgb(31, 41, 55);
 
         // ---------- Fon və xətlər ----------

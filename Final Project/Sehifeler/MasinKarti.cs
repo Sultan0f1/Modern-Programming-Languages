@@ -11,18 +11,29 @@ namespace AvtomobilIcaresi
         // Bu kartın göstərdiyi maşın
         Masin masin;
 
-        // Kartı yaradan səhifə. Kartda nəsə dəyişəndə səhifəyə deyirik: "siyahını yenilə".
+        // Kartı yaradan səhifə (silinəndən sonra səhifədəki sayı yeniləmək üçün)
         public MasinlarSehifesi Sehife;
 
+        // Dizayner üçün boş konstruktor (Visual Studio bunu istifadə edir)
         public MasinKarti()
         {
             InitializeComponent();
         }
 
-        // Maşının məlumatlarını kartın üzərinə yazır
-        public void MelumatlariGoster(Masin gosterilecekMasin)
+        // Proqramın istifadə etdiyi konstruktor: kartı maşının məlumatı ilə doldurur
+        public MasinKarti(Masin gosterilecekMasin)
         {
+            InitializeComponent();
             masin = gosterilecekMasin;
+
+            // Müştəri daxil olubsa, düzəliş və silmə düymələri görünmür; "İcarəyə al" düyməsi genişlənir (admin üçün adı "İcarəyə ver")
+            if (Verilenler.HazirkiMusteri != null)
+            {
+                btnDuzelis.Visible = false;
+                btnSil.Visible = false;
+                btnIcareyeVer.Width = 268;
+                btnIcareyeVer.Text = "🔑  İcarəyə al";
+            }
 
             lblMarkaModel.Text = masin.Marka + " " + masin.Model;
             lblIlRengNomre.Text = masin.Il + "  ·  " + masin.Reng + "  ·  " + masin.NomreNisani;
@@ -40,7 +51,7 @@ namespace AvtomobilIcaresi
             btnIcareyeVer.Enabled = (masin.Veziyyet == "Mövcud");
 
             // Şəkli yükləyirik
-            string sekilYolu = Verilenler.SekilYolu(masin.SekilFayli);
+            string sekilYolu = Path.Combine(Verilenler.SekilQovlugu, masin.SekilFayli);
             if (masin.SekilFayli != "" && File.Exists(sekilYolu))
             {
                 pbSekil.ImageLocation = sekilYolu;
@@ -56,28 +67,53 @@ namespace AvtomobilIcaresi
         // ============================================================
         // "İcarəyə ver" DÜYMƏSİ BASILANDA:
         //   1) İcarə pəncərəsi açılır, bu maşın əvvəlcədən seçilmiş olur
-        //   2) İcarə yaradılsa, maşınlar siyahısı yenilənir (maşın "İcarədə" olur)
+        //   2) İcarə yaradılsa, kartda vəziyyət "İcarədə" olur
         // ============================================================
         private void btnIcareyeVer_Click(object sender, EventArgs e)
         {
             IcareForm form = new IcareForm(masin);
             if (form.ShowDialog() == DialogResult.OK)
             {
-                Sehife.Yenile();
+                lblVeziyyetMovcud.Visible = (masin.Veziyyet == "Mövcud");
+                lblVeziyyetIcarede.Visible = (masin.Veziyyet == "İcarədə");
+                lblVeziyyetTemirde.Visible = (masin.Veziyyet == "Təmirdə");
+                btnIcareyeVer.Enabled = (masin.Veziyyet == "Mövcud");
             }
         }
 
         // ============================================================
         // Qələm (düzəliş) DÜYMƏSİ BASILANDA:
         //   1) Maşın pəncərəsi bu maşının məlumatı ilə açılır
-        //   2) Yadda saxlanılsa, siyahı yenilənir
+        //   2) Yadda saxlanılsa, kartdakı yazıları yeniləyirik
         // ============================================================
         private void btnDuzelis_Click(object sender, EventArgs e)
         {
             MasinForm form = new MasinForm(masin);
             if (form.ShowDialog() == DialogResult.OK)
             {
-                Sehife.Yenile();
+                lblMarkaModel.Text = masin.Marka + " " + masin.Model;
+                lblIlRengNomre.Text = masin.Il + "  ·  " + masin.Reng + "  ·  " + masin.NomreNisani;
+                lblYanacaq.Text = "⛽ " + masin.Yanacaq;
+                lblTransmissiya.Text = "⚙ " + masin.Transmissiya;
+                lblYerSayi.Text = "👤 " + masin.YerSayi + " yer";
+                lblQiymet.Text = masin.GunlukQiymet + " ₼";
+
+                lblVeziyyetMovcud.Visible = (masin.Veziyyet == "Mövcud");
+                lblVeziyyetIcarede.Visible = (masin.Veziyyet == "İcarədə");
+                lblVeziyyetTemirde.Visible = (masin.Veziyyet == "Təmirdə");
+                btnIcareyeVer.Enabled = (masin.Veziyyet == "Mövcud");
+
+                string sekilYolu = Path.Combine(Verilenler.SekilQovlugu, masin.SekilFayli);
+                if (masin.SekilFayli != "" && File.Exists(sekilYolu))
+                {
+                    pbSekil.ImageLocation = sekilYolu;
+                    lblSekilYoxdur.Visible = false;
+                }
+                else
+                {
+                    pbSekil.ImageLocation = null;
+                    lblSekilYoxdur.Visible = true;
+                }
             }
         }
 
@@ -85,7 +121,8 @@ namespace AvtomobilIcaresi
         // Zibil qutusu (sil) DÜYMƏSİ BASILANDA:
         //   1) Maşının aktiv icarəsi varsa, silməyə icazə vermirik
         //   2) "Əminsiniz?" sualı veririk
-        //   3) "Bəli" olsa, maşını siyahıdan silirik, fayla yazırıq, siyahını yeniləyirik
+        //   3) "Bəli" olsa, maşını siyahıdan silirik, fayla yazırıq, kartı yığışdırırıq
+        //   4) Səhifədəki maşın sayını yeniləyirik
         // ============================================================
         private void btnSil_Click(object sender, EventArgs e)
         {
@@ -108,7 +145,15 @@ namespace AvtomobilIcaresi
             {
                 Verilenler.Masinlar.Remove(masin);
                 Verilenler.Saxla();
-                Sehife.Yenile();
+
+                MasinlarSehifesi sehife = Sehife;
+                this.Dispose();             // kart özünü səhifədən yığışdırır
+
+                // 4. Səhifədəki say
+                int say = sehife.flpMasinlar.Controls.Count;
+                sehife.lblSay.Text = say + " maşın";
+                sehife.lblBos.Visible = (say == 0);
+                sehife.flpMasinlar.Visible = (say > 0);
             }
         }
     }

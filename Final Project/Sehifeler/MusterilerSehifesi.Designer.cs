@@ -92,7 +92,7 @@ namespace AvtomobilIcaresi
             this.txtAxtaris.PlaceholderText = "Ad, telefon və ya FİN ilə axtar...";
             this.txtAxtaris.Size = new System.Drawing.Size(330, 29);
             this.txtAxtaris.TabIndex = 1;
-            this.txtAxtaris.TextChanged += new System.EventHandler(this.txtAxtaris_TextChanged);
+            this.txtAxtaris.TextChanged += new System.EventHandler(this.MusterilerSehifesi_VisibleChanged);
             // 
             // lblSay
             // 
@@ -158,7 +158,7 @@ namespace AvtomobilIcaresi
             this.btnYeniMusteri.Name = "btnYeniMusteri";
             this.btnYeniMusteri.Size = new System.Drawing.Size(160, 40);
             this.btnYeniMusteri.TabIndex = 5;
-            this.btnYeniMusteri.Text = "+  Yeni müştəri";
+            this.btnYeniMusteri.Text = "+  Qeydiyyat";
             this.btnYeniMusteri.UseVisualStyleBackColor = false;
             this.btnYeniMusteri.Click += new System.EventHandler(this.btnYeniMusteri_Click);
             // 
@@ -324,6 +324,7 @@ namespace AvtomobilIcaresi
             this.Controls.Add(this.pnlAlet);
             this.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.Name = "MusterilerSehifesi";
+            this.VisibleChanged += new System.EventHandler(this.MusterilerSehifesi_VisibleChanged);
             this.Size = new System.Drawing.Size(1062, 674);
             this.pnlAlet.ResumeLayout(false);
             this.pnlAlet.PerformLayout();

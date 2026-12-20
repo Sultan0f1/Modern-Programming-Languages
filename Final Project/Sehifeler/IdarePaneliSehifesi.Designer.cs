@@ -838,6 +838,7 @@ namespace AvtomobilIcaresi
             this.Controls.Add(this.tlpKartlar);
             this.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.Name = "IdarePaneliSehifesi";
+            this.VisibleChanged += new System.EventHandler(this.IdarePaneliSehifesi_VisibleChanged);
             this.Size = new System.Drawing.Size(1062, 674);
             this.tlpKartlar.ResumeLayout(false);
             this.pnlKart1.ResumeLayout(false);

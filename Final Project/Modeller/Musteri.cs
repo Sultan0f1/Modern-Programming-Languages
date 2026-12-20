@@ -9,5 +9,7 @@ namespace AvtomobilIcaresi
         public string FinKod;
         public string SurucuVesiqesi;
         public string Email;
+        public string IstifadeciAdi = "";   // müştəri panelinə giriş üçün (boş = hesabı yoxdur)
+        public string Sifre = "";
     }
 }

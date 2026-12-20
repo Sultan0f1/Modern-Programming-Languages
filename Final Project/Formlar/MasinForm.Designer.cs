@@ -27,487 +27,522 @@ namespace AvtomobilIcaresi
         /// </summary>
         private void InitializeComponent()
         {
-            pnlBaslig = new System.Windows.Forms.Panel();
-            lblBaslig = new System.Windows.Forms.Label();
-            lblBasligAlt = new System.Windows.Forms.Label();
-            pnlAlt = new System.Windows.Forms.Panel();
-            pnlAltXett = new System.Windows.Forms.Panel();
-            btnLegv = new YumruDuyme();
-            btnYaddaSaxla = new YumruDuyme();
-            lblSekilYoxdur = new System.Windows.Forms.Label();
-            pbSekil = new System.Windows.Forms.PictureBox();
-            btnSekilSec = new YumruDuyme();
-            lblSekilQeyd = new System.Windows.Forms.Label();
-            lblMarka = new System.Windows.Forms.Label();
-            txtMarka = new System.Windows.Forms.TextBox();
-            lblModel = new System.Windows.Forms.Label();
-            txtModel = new System.Windows.Forms.TextBox();
-            lblIl = new System.Windows.Forms.Label();
-            nudIl = new System.Windows.Forms.NumericUpDown();
-            lblReng = new System.Windows.Forms.Label();
-            txtReng = new System.Windows.Forms.TextBox();
-            lblNomre = new System.Windows.Forms.Label();
-            txtNomre = new System.Windows.Forms.TextBox();
-            lblQiymet = new System.Windows.Forms.Label();
-            nudQiymet = new System.Windows.Forms.NumericUpDown();
-            lblYanacaq = new System.Windows.Forms.Label();
-            cmbYanacaq = new System.Windows.Forms.ComboBox();
-            lblTransmissiya = new System.Windows.Forms.Label();
-            cmbTransmissiya = new System.Windows.Forms.ComboBox();
-            lblYerSayi = new System.Windows.Forms.Label();
-            nudYerSayi = new System.Windows.Forms.NumericUpDown();
-            lblVeziyyet = new System.Windows.Forms.Label();
-            cmbVeziyyet = new System.Windows.Forms.ComboBox();
-            ofdSekil = new System.Windows.Forms.OpenFileDialog();
-            pnlBaslig.SuspendLayout();
-            pnlAlt.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pbSekil).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudIl).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudQiymet).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudYerSayi).BeginInit();
-            SuspendLayout();
+            this.pnlBaslig = new System.Windows.Forms.Panel();
+            this.lblBaslig = new System.Windows.Forms.Label();
+            this.lblBasligAlt = new System.Windows.Forms.Label();
+            this.pnlAlt = new System.Windows.Forms.Panel();
+            this.pnlAltXett = new System.Windows.Forms.Panel();
+            this.btnLegv = new AvtomobilIcaresi.YumruDuyme();
+            this.btnYaddaSaxla = new AvtomobilIcaresi.YumruDuyme();
+            this.lblSekilYoxdur = new System.Windows.Forms.Label();
+            this.pbSekil = new System.Windows.Forms.PictureBox();
+            this.btnSekilSec = new AvtomobilIcaresi.YumruDuyme();
+            this.lblSekilQeyd = new System.Windows.Forms.Label();
+            this.lblMarka = new System.Windows.Forms.Label();
+            this.txtMarka = new System.Windows.Forms.TextBox();
+            this.lblModel = new System.Windows.Forms.Label();
+            this.txtModel = new System.Windows.Forms.TextBox();
+            this.lblIl = new System.Windows.Forms.Label();
+            this.nudIl = new System.Windows.Forms.NumericUpDown();
+            this.lblReng = new System.Windows.Forms.Label();
+            this.txtReng = new System.Windows.Forms.TextBox();
+            this.lblNomre = new System.Windows.Forms.Label();
+            this.txtNomre = new System.Windows.Forms.TextBox();
+            this.lblQiymet = new System.Windows.Forms.Label();
+            this.nudQiymet = new System.Windows.Forms.NumericUpDown();
+            this.lblYanacaq = new System.Windows.Forms.Label();
+            this.cmbYanacaq = new System.Windows.Forms.ComboBox();
+            this.lblTransmissiya = new System.Windows.Forms.Label();
+            this.cmbTransmissiya = new System.Windows.Forms.ComboBox();
+            this.lblYerSayi = new System.Windows.Forms.Label();
+            this.nudYerSayi = new System.Windows.Forms.NumericUpDown();
+            this.lblVeziyyet = new System.Windows.Forms.Label();
+            this.cmbVeziyyet = new System.Windows.Forms.ComboBox();
+            this.ofdSekil = new System.Windows.Forms.OpenFileDialog();
+            this.pnlBaslig.SuspendLayout();
+            this.pnlAlt.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbSekil)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudIl)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudQiymet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudYerSayi)).BeginInit();
+            this.SuspendLayout();
             // 
             // pnlBaslig
             // 
-            pnlBaslig.BackColor = System.Drawing.Color.Black;
-            pnlBaslig.Controls.Add(lblBaslig);
-            pnlBaslig.Controls.Add(lblBasligAlt);
-            pnlBaslig.Dock = System.Windows.Forms.DockStyle.Top;
-            pnlBaslig.Location = new System.Drawing.Point(0, 0);
-            pnlBaslig.Name = "pnlBaslig";
-            pnlBaslig.Size = new System.Drawing.Size(780, 76);
-            pnlBaslig.TabIndex = 100;
+            this.pnlBaslig.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.pnlBaslig.Controls.Add(this.lblBaslig);
+            this.pnlBaslig.Controls.Add(this.lblBasligAlt);
+            this.pnlBaslig.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlBaslig.Location = new System.Drawing.Point(0, 0);
+            this.pnlBaslig.Name = "pnlBaslig";
+            this.pnlBaslig.Size = new System.Drawing.Size(780, 76);
+            this.pnlBaslig.TabIndex = 100;
             // 
             // lblBaslig
             // 
-            lblBaslig.AutoSize = true;
-            lblBaslig.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            lblBaslig.ForeColor = System.Drawing.Color.White;
-            lblBaslig.Location = new System.Drawing.Point(24, 14);
-            lblBaslig.Name = "lblBaslig";
-            lblBaslig.Size = new System.Drawing.Size(209, 30);
-            lblBaslig.TabIndex = 201;
-            lblBaslig.Text = "Yeni maşın əlavə et";
+            this.lblBaslig.AutoSize = true;
+            this.lblBaslig.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblBaslig.ForeColor = System.Drawing.Color.White;
+            this.lblBaslig.Location = new System.Drawing.Point(24, 14);
+            this.lblBaslig.Name = "lblBaslig";
+            this.lblBaslig.TabIndex = 201;
+            this.lblBaslig.Text = "Yeni maşın əlavə et";
             // 
             // lblBasligAlt
             // 
-            lblBasligAlt.AutoSize = true;
-            lblBasligAlt.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            lblBasligAlt.ForeColor = System.Drawing.Color.FromArgb(156, 163, 175);
-            lblBasligAlt.Location = new System.Drawing.Point(26, 46);
-            lblBasligAlt.Name = "lblBasligAlt";
-            lblBasligAlt.Size = new System.Drawing.Size(320, 17);
-            lblBasligAlt.TabIndex = 202;
-            lblBasligAlt.Text = "Maşın haqqında məlumatları doldurun və şəklini seçin";
+            this.lblBasligAlt.AutoSize = true;
+            this.lblBasligAlt.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblBasligAlt.ForeColor = AvtomobilIcaresi.Tema.YaziAcig;
+            this.lblBasligAlt.Location = new System.Drawing.Point(26, 46);
+            this.lblBasligAlt.Name = "lblBasligAlt";
+            this.lblBasligAlt.TabIndex = 202;
+            this.lblBasligAlt.Text = "Maşın haqqında məlumatları doldurun və şəklini seçin";
             // 
             // pnlAlt
             // 
-            pnlAlt.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            pnlAlt.Controls.Add(pnlAltXett);
-            pnlAlt.Controls.Add(btnLegv);
-            pnlAlt.Controls.Add(btnYaddaSaxla);
-            pnlAlt.Dock = System.Windows.Forms.DockStyle.Bottom;
-            pnlAlt.Location = new System.Drawing.Point(0, 488);
-            pnlAlt.Name = "pnlAlt";
-            pnlAlt.Size = new System.Drawing.Size(780, 72);
-            pnlAlt.TabIndex = 99;
+            this.pnlAlt.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.pnlAlt.Controls.Add(this.pnlAltXett);
+            this.pnlAlt.Controls.Add(this.btnLegv);
+            this.pnlAlt.Controls.Add(this.btnYaddaSaxla);
+            this.pnlAlt.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlAlt.Location = new System.Drawing.Point(0, 488);
+            this.pnlAlt.Name = "pnlAlt";
+            this.pnlAlt.Size = new System.Drawing.Size(780, 72);
+            this.pnlAlt.TabIndex = 99;
             // 
             // pnlAltXett
             // 
-            pnlAltXett.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            pnlAltXett.Dock = System.Windows.Forms.DockStyle.Top;
-            pnlAltXett.Location = new System.Drawing.Point(0, 0);
-            pnlAltXett.Name = "pnlAltXett";
-            pnlAltXett.Size = new System.Drawing.Size(780, 1);
-            pnlAltXett.TabIndex = 0;
+            this.pnlAltXett.BackColor = AvtomobilIcaresi.Tema.Xett;
+            this.pnlAltXett.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlAltXett.Location = new System.Drawing.Point(0, 0);
+            this.pnlAltXett.Name = "pnlAltXett";
+            this.pnlAltXett.Size = new System.Drawing.Size(780, 1);
+            this.pnlAltXett.TabIndex = 0;
             // 
             // btnLegv
             // 
-            btnLegv.BackColor = System.Drawing.Color.White;
-            btnLegv.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnLegv.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(209, 213, 219);
-            btnLegv.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            btnLegv.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            btnLegv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnLegv.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            btnLegv.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            btnLegv.Location = new System.Drawing.Point(466, 15);
-            btnLegv.Name = "btnLegv";
-            btnLegv.Size = new System.Drawing.Size(120, 42);
-            btnLegv.TabIndex = 50;
-            btnLegv.Text = "Ləğv et";
-            btnLegv.UseVisualStyleBackColor = false;
+            this.btnLegv.BackColor = AvtomobilIcaresi.Tema.Ag;
+            this.btnLegv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLegv.FlatAppearance.BorderColor = AvtomobilIcaresi.Tema.XettQalin;
+            this.btnLegv.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.Xett;
+            this.btnLegv.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.Fon;
+            this.btnLegv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLegv.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnLegv.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnLegv.Location = new System.Drawing.Point(466, 15);
+            this.btnLegv.Name = "btnLegv";
+            this.btnLegv.Size = new System.Drawing.Size(120, 42);
+            this.btnLegv.TabIndex = 50;
+            this.btnLegv.Text = "Ləğv et";
+            this.btnLegv.UseVisualStyleBackColor = false;
             // 
             // btnYaddaSaxla
             // 
-            btnYaddaSaxla.BackColor = System.Drawing.Color.FromArgb(245, 158, 11);
-            btnYaddaSaxla.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnYaddaSaxla.FlatAppearance.BorderSize = 0;
-            btnYaddaSaxla.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(180, 83, 9);
-            btnYaddaSaxla.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(217, 119, 6);
-            btnYaddaSaxla.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnYaddaSaxla.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            btnYaddaSaxla.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            btnYaddaSaxla.Location = new System.Drawing.Point(596, 15);
-            btnYaddaSaxla.Name = "btnYaddaSaxla";
-            btnYaddaSaxla.Size = new System.Drawing.Size(160, 42);
-            btnYaddaSaxla.TabIndex = 50;
-            btnYaddaSaxla.Text = "💾  Yadda saxla";
-            btnYaddaSaxla.UseVisualStyleBackColor = false;
-            btnYaddaSaxla.Click += btnYaddaSaxla_Click;
+            this.btnYaddaSaxla.BackColor = AvtomobilIcaresi.Tema.Esas;
+            this.btnYaddaSaxla.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnYaddaSaxla.FlatAppearance.BorderSize = 0;
+            this.btnYaddaSaxla.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.EsasBasili;
+            this.btnYaddaSaxla.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.EsasHover;
+            this.btnYaddaSaxla.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnYaddaSaxla.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.btnYaddaSaxla.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.btnYaddaSaxla.Location = new System.Drawing.Point(596, 15);
+            this.btnYaddaSaxla.Name = "btnYaddaSaxla";
+            this.btnYaddaSaxla.Size = new System.Drawing.Size(160, 42);
+            this.btnYaddaSaxla.TabIndex = 50;
+            this.btnYaddaSaxla.Text = "💾  Yadda saxla";
+            this.btnYaddaSaxla.UseVisualStyleBackColor = false;
+            this.btnYaddaSaxla.Click += new System.EventHandler(this.btnYaddaSaxla_Click);
             // 
             // lblSekilYoxdur
             // 
-            lblSekilYoxdur.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            lblSekilYoxdur.Font = new System.Drawing.Font("Segoe UI", 10F);
-            lblSekilYoxdur.ForeColor = System.Drawing.Color.FromArgb(156, 163, 175);
-            lblSekilYoxdur.Location = new System.Drawing.Point(24, 96);
-            lblSekilYoxdur.Name = "lblSekilYoxdur";
-            lblSekilYoxdur.Size = new System.Drawing.Size(290, 200);
-            lblSekilYoxdur.TabIndex = 207;
-            lblSekilYoxdur.Text = "🚗\r\nŞəkil seçilməyib";
-            lblSekilYoxdur.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblSekilYoxdur.BackColor = AvtomobilIcaresi.Tema.Xett;
+            this.lblSekilYoxdur.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblSekilYoxdur.ForeColor = AvtomobilIcaresi.Tema.YaziAcig;
+            this.lblSekilYoxdur.Location = new System.Drawing.Point(24, 96);
+            this.lblSekilYoxdur.Name = "lblSekilYoxdur";
+            this.lblSekilYoxdur.Size = new System.Drawing.Size(290, 200);
+            this.lblSekilYoxdur.TabIndex = 207;
+            this.lblSekilYoxdur.Text = "🚗\r\nŞəkil seçilməyib";
+            this.lblSekilYoxdur.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pbSekil
             // 
-            pbSekil.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            pbSekil.Location = new System.Drawing.Point(24, 96);
-            pbSekil.Name = "pbSekil";
-            pbSekil.Size = new System.Drawing.Size(290, 200);
-            pbSekil.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            pbSekil.TabIndex = 308;
-            pbSekil.TabStop = false;
+            this.pbSekil.BackColor = AvtomobilIcaresi.Tema.Fon;
+            this.pbSekil.Location = new System.Drawing.Point(24, 96);
+            this.pbSekil.Name = "pbSekil";
+            this.pbSekil.Size = new System.Drawing.Size(290, 200);
+            this.pbSekil.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbSekil.TabIndex = 308;
+            this.pbSekil.TabStop = false;
             // 
             // btnSekilSec
             // 
-            btnSekilSec.BackColor = System.Drawing.Color.White;
-            btnSekilSec.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnSekilSec.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(209, 213, 219);
-            btnSekilSec.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            btnSekilSec.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            btnSekilSec.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnSekilSec.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            btnSekilSec.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            btnSekilSec.Location = new System.Drawing.Point(24, 308);
-            btnSekilSec.Name = "btnSekilSec";
-            btnSekilSec.Size = new System.Drawing.Size(290, 40);
-            btnSekilSec.TabIndex = 0;
-            btnSekilSec.Text = "📷  Şəkil seç...";
-            btnSekilSec.UseVisualStyleBackColor = false;
-            btnSekilSec.Click += btnSekilSec_Click;
+            this.btnSekilSec.BackColor = AvtomobilIcaresi.Tema.Ag;
+            this.btnSekilSec.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSekilSec.FlatAppearance.BorderColor = AvtomobilIcaresi.Tema.XettQalin;
+            this.btnSekilSec.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.Xett;
+            this.btnSekilSec.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.Fon;
+            this.btnSekilSec.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSekilSec.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnSekilSec.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnSekilSec.Location = new System.Drawing.Point(24, 308);
+            this.btnSekilSec.Name = "btnSekilSec";
+            this.btnSekilSec.Size = new System.Drawing.Size(290, 40);
+            this.btnSekilSec.TabIndex = 0;
+            this.btnSekilSec.Text = "📷  Şəkil seç...";
+            this.btnSekilSec.UseVisualStyleBackColor = false;
+            this.btnSekilSec.Click += new System.EventHandler(this.btnSekilSec_Click);
             // 
             // lblSekilQeyd
             // 
-            lblSekilQeyd.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            lblSekilQeyd.ForeColor = System.Drawing.Color.FromArgb(156, 163, 175);
-            lblSekilQeyd.Location = new System.Drawing.Point(24, 356);
-            lblSekilQeyd.Name = "lblSekilQeyd";
-            lblSekilQeyd.Size = new System.Drawing.Size(290, 40);
-            lblSekilQeyd.TabIndex = 210;
-            lblSekilQeyd.Text = "JPG və ya PNG. Tövsiyə olunan ölçü: 1200 × 800. Şəkil avtomatik Sekiller qovluğuna kopyalanır.";
+            this.lblSekilQeyd.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblSekilQeyd.ForeColor = AvtomobilIcaresi.Tema.YaziAcig;
+            this.lblSekilQeyd.Location = new System.Drawing.Point(24, 356);
+            this.lblSekilQeyd.Name = "lblSekilQeyd";
+            this.lblSekilQeyd.Size = new System.Drawing.Size(290, 40);
+            this.lblSekilQeyd.TabIndex = 210;
+            this.lblSekilQeyd.Text = "JPG və ya PNG. Tövsiyə olunan ölçü: 1200 × 800. Şəkil avtomatik Sekiller qovluğuna kopyalanır.";
             // 
             // lblMarka
             // 
-            lblMarka.AutoSize = true;
-            lblMarka.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblMarka.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblMarka.Location = new System.Drawing.Point(339, 96);
-            lblMarka.Name = "lblMarka";
-            lblMarka.Size = new System.Drawing.Size(56, 17);
-            lblMarka.TabIndex = 211;
-            lblMarka.Text = "Marka *";
+            this.lblMarka.AutoSize = true;
+            this.lblMarka.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblMarka.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblMarka.Location = new System.Drawing.Point(339, 96);
+            this.lblMarka.Name = "lblMarka";
+            this.lblMarka.TabIndex = 211;
+            this.lblMarka.Text = "Marka *";
             // 
             // txtMarka
             // 
-            txtMarka.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            txtMarka.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            txtMarka.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            txtMarka.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            txtMarka.Location = new System.Drawing.Point(340, 120);
-            txtMarka.Name = "txtMarka";
-            txtMarka.PlaceholderText = "Toyota";
-            txtMarka.Size = new System.Drawing.Size(196, 28);
-            txtMarka.TabIndex = 1;
+            this.txtMarka.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.txtMarka.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtMarka.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.txtMarka.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.txtMarka.Location = new System.Drawing.Point(340, 120);
+            this.txtMarka.Name = "txtMarka";
+            this.txtMarka.PlaceholderText = "Toyota";
+            this.txtMarka.Size = new System.Drawing.Size(196, 28);
+            this.txtMarka.TabIndex = 1;
             // 
             // lblModel
             // 
-            lblModel.AutoSize = true;
-            lblModel.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblModel.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblModel.Location = new System.Drawing.Point(559, 96);
-            lblModel.Name = "lblModel";
-            lblModel.Size = new System.Drawing.Size(56, 17);
-            lblModel.TabIndex = 213;
-            lblModel.Text = "Model *";
+            this.lblModel.AutoSize = true;
+            this.lblModel.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblModel.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblModel.Location = new System.Drawing.Point(559, 96);
+            this.lblModel.Name = "lblModel";
+            this.lblModel.TabIndex = 213;
+            this.lblModel.Text = "Model *";
             // 
             // txtModel
             // 
-            txtModel.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            txtModel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            txtModel.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            txtModel.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            txtModel.Location = new System.Drawing.Point(560, 120);
-            txtModel.Name = "txtModel";
-            txtModel.PlaceholderText = "Camry";
-            txtModel.Size = new System.Drawing.Size(196, 28);
-            txtModel.TabIndex = 2;
+            this.txtModel.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.txtModel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtModel.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.txtModel.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.txtModel.Location = new System.Drawing.Point(560, 120);
+            this.txtModel.Name = "txtModel";
+            this.txtModel.PlaceholderText = "Camry";
+            this.txtModel.Size = new System.Drawing.Size(196, 28);
+            this.txtModel.TabIndex = 2;
             // 
             // lblIl
             // 
-            lblIl.AutoSize = true;
-            lblIl.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblIl.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblIl.Location = new System.Drawing.Point(339, 164);
-            lblIl.Name = "lblIl";
-            lblIl.Size = new System.Drawing.Size(71, 17);
-            lblIl.TabIndex = 215;
-            lblIl.Text = "Buraxılış ili";
+            this.lblIl.AutoSize = true;
+            this.lblIl.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblIl.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblIl.Location = new System.Drawing.Point(339, 164);
+            this.lblIl.Name = "lblIl";
+            this.lblIl.TabIndex = 215;
+            this.lblIl.Text = "Buraxılış ili";
             // 
             // nudIl
             // 
-            nudIl.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            nudIl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            nudIl.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            nudIl.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            nudIl.Location = new System.Drawing.Point(340, 188);
-            nudIl.Maximum = new decimal(new int[] { 2030, 0, 0, 0 });
-            nudIl.Minimum = new decimal(new int[] { 1990, 0, 0, 0 });
-            nudIl.Name = "nudIl";
-            nudIl.Size = new System.Drawing.Size(196, 28);
-            nudIl.TabIndex = 3;
-            nudIl.Value = new decimal(new int[] { 2024, 0, 0, 0 });
+            this.nudIl.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.nudIl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.nudIl.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.nudIl.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.nudIl.Location = new System.Drawing.Point(340, 188);
+            this.nudIl.Maximum = new decimal(new int[] {
+            2030,
+            0,
+            0,
+            0});
+            this.nudIl.Minimum = new decimal(new int[] {
+            1990,
+            0,
+            0,
+            0});
+            this.nudIl.Name = "nudIl";
+            this.nudIl.Size = new System.Drawing.Size(196, 28);
+            this.nudIl.TabIndex = 3;
+            this.nudIl.Value = new decimal(new int[] {
+            2024,
+            0,
+            0,
+            0});
             // 
             // lblReng
             // 
-            lblReng.AutoSize = true;
-            lblReng.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblReng.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblReng.Location = new System.Drawing.Point(559, 164);
-            lblReng.Name = "lblReng";
-            lblReng.Size = new System.Drawing.Size(39, 17);
-            lblReng.TabIndex = 217;
-            lblReng.Text = "Rəng";
+            this.lblReng.AutoSize = true;
+            this.lblReng.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblReng.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblReng.Location = new System.Drawing.Point(559, 164);
+            this.lblReng.Name = "lblReng";
+            this.lblReng.TabIndex = 217;
+            this.lblReng.Text = "Rəng";
             // 
             // txtReng
             // 
-            txtReng.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            txtReng.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            txtReng.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            txtReng.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            txtReng.Location = new System.Drawing.Point(560, 188);
-            txtReng.Name = "txtReng";
-            txtReng.PlaceholderText = "Ağ";
-            txtReng.Size = new System.Drawing.Size(196, 28);
-            txtReng.TabIndex = 4;
+            this.txtReng.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.txtReng.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtReng.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.txtReng.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.txtReng.Location = new System.Drawing.Point(560, 188);
+            this.txtReng.Name = "txtReng";
+            this.txtReng.PlaceholderText = "Ağ";
+            this.txtReng.Size = new System.Drawing.Size(196, 28);
+            this.txtReng.TabIndex = 4;
             // 
             // lblNomre
             // 
-            lblNomre.AutoSize = true;
-            lblNomre.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblNomre.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblNomre.Location = new System.Drawing.Point(339, 232);
-            lblNomre.Name = "lblNomre";
-            lblNomre.Size = new System.Drawing.Size(99, 17);
-            lblNomre.TabIndex = 219;
-            lblNomre.Text = "Nömrə nişanı *";
+            this.lblNomre.AutoSize = true;
+            this.lblNomre.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblNomre.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblNomre.Location = new System.Drawing.Point(339, 232);
+            this.lblNomre.Name = "lblNomre";
+            this.lblNomre.TabIndex = 219;
+            this.lblNomre.Text = "Nömrə nişanı * (10-AB-123)";
             // 
             // txtNomre
             // 
-            txtNomre.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            txtNomre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            txtNomre.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            txtNomre.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            txtNomre.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            txtNomre.Location = new System.Drawing.Point(340, 256);
-            txtNomre.Name = "txtNomre";
-            txtNomre.PlaceholderText = "10-AB-123";
-            txtNomre.Size = new System.Drawing.Size(196, 28);
-            txtNomre.TabIndex = 5;
+            this.txtNomre.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.txtNomre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtNomre.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtNomre.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.txtNomre.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.txtNomre.Location = new System.Drawing.Point(340, 256);
+            this.txtNomre.Name = "txtNomre";
+            this.txtNomre.PlaceholderText = "10-AB-123";
+            this.txtNomre.Size = new System.Drawing.Size(196, 28);
+            this.txtNomre.TabIndex = 5;
             // 
             // lblQiymet
             // 
-            lblQiymet.AutoSize = true;
-            lblQiymet.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblQiymet.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblQiymet.Location = new System.Drawing.Point(559, 232);
-            lblQiymet.Name = "lblQiymet";
-            lblQiymet.Size = new System.Drawing.Size(120, 17);
-            lblQiymet.TabIndex = 221;
-            lblQiymet.Text = "Günlük qiymət (₼)";
+            this.lblQiymet.AutoSize = true;
+            this.lblQiymet.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblQiymet.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblQiymet.Location = new System.Drawing.Point(559, 232);
+            this.lblQiymet.Name = "lblQiymet";
+            this.lblQiymet.TabIndex = 221;
+            this.lblQiymet.Text = "Günlük qiymət (₼)";
             // 
             // nudQiymet
             // 
-            nudQiymet.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            nudQiymet.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            nudQiymet.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            nudQiymet.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            nudQiymet.Location = new System.Drawing.Point(560, 256);
-            nudQiymet.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
-            nudQiymet.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudQiymet.Name = "nudQiymet";
-            nudQiymet.Size = new System.Drawing.Size(196, 28);
-            nudQiymet.TabIndex = 6;
-            nudQiymet.ThousandsSeparator = true;
-            nudQiymet.Value = new decimal(new int[] { 50, 0, 0, 0 });
+            this.nudQiymet.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.nudQiymet.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.nudQiymet.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.nudQiymet.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.nudQiymet.Location = new System.Drawing.Point(560, 256);
+            this.nudQiymet.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nudQiymet.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.nudQiymet.Name = "nudQiymet";
+            this.nudQiymet.Size = new System.Drawing.Size(196, 28);
+            this.nudQiymet.TabIndex = 6;
+            this.nudQiymet.ThousandsSeparator = true;
+            this.nudQiymet.Value = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
             // 
             // lblYanacaq
             // 
-            lblYanacaq.AutoSize = true;
-            lblYanacaq.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblYanacaq.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblYanacaq.Location = new System.Drawing.Point(339, 300);
-            lblYanacaq.Name = "lblYanacaq";
-            lblYanacaq.Size = new System.Drawing.Size(93, 17);
-            lblYanacaq.TabIndex = 223;
-            lblYanacaq.Text = "Yanacaq növü";
+            this.lblYanacaq.AutoSize = true;
+            this.lblYanacaq.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblYanacaq.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblYanacaq.Location = new System.Drawing.Point(339, 300);
+            this.lblYanacaq.Name = "lblYanacaq";
+            this.lblYanacaq.TabIndex = 223;
+            this.lblYanacaq.Text = "Yanacaq növü";
             // 
             // cmbYanacaq
             // 
-            cmbYanacaq.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            cmbYanacaq.Cursor = System.Windows.Forms.Cursors.Hand;
-            cmbYanacaq.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cmbYanacaq.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            cmbYanacaq.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            cmbYanacaq.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            cmbYanacaq.FormattingEnabled = true;
-            cmbYanacaq.Items.AddRange(new object[] { "Benzin", "Dizel", "Hibrid", "Elektrik", "Qaz" });
-            cmbYanacaq.Location = new System.Drawing.Point(340, 324);
-            cmbYanacaq.Name = "cmbYanacaq";
-            cmbYanacaq.Size = new System.Drawing.Size(196, 28);
-            cmbYanacaq.TabIndex = 7;
+            this.cmbYanacaq.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.cmbYanacaq.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cmbYanacaq.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbYanacaq.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbYanacaq.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.cmbYanacaq.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.cmbYanacaq.FormattingEnabled = true;
+            this.cmbYanacaq.Items.AddRange(new object[] {
+            "Benzin",
+            "Dizel",
+            "Hibrid",
+            "Elektrik",
+            "Qaz"});
+            this.cmbYanacaq.Location = new System.Drawing.Point(340, 324);
+            this.cmbYanacaq.Name = "cmbYanacaq";
+            this.cmbYanacaq.Size = new System.Drawing.Size(196, 29);
+            this.cmbYanacaq.TabIndex = 7;
             // 
             // lblTransmissiya
             // 
-            lblTransmissiya.AutoSize = true;
-            lblTransmissiya.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblTransmissiya.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblTransmissiya.Location = new System.Drawing.Point(559, 300);
-            lblTransmissiya.Name = "lblTransmissiya";
-            lblTransmissiya.Size = new System.Drawing.Size(102, 17);
-            lblTransmissiya.TabIndex = 225;
-            lblTransmissiya.Text = "Sürətlər qutusu";
+            this.lblTransmissiya.AutoSize = true;
+            this.lblTransmissiya.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblTransmissiya.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblTransmissiya.Location = new System.Drawing.Point(559, 300);
+            this.lblTransmissiya.Name = "lblTransmissiya";
+            this.lblTransmissiya.TabIndex = 225;
+            this.lblTransmissiya.Text = "Sürətlər qutusu";
             // 
             // cmbTransmissiya
             // 
-            cmbTransmissiya.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            cmbTransmissiya.Cursor = System.Windows.Forms.Cursors.Hand;
-            cmbTransmissiya.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cmbTransmissiya.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            cmbTransmissiya.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            cmbTransmissiya.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            cmbTransmissiya.FormattingEnabled = true;
-            cmbTransmissiya.Items.AddRange(new object[] { "Avtomat", "Mexaniki" });
-            cmbTransmissiya.Location = new System.Drawing.Point(560, 324);
-            cmbTransmissiya.Name = "cmbTransmissiya";
-            cmbTransmissiya.Size = new System.Drawing.Size(196, 28);
-            cmbTransmissiya.TabIndex = 8;
+            this.cmbTransmissiya.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.cmbTransmissiya.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cmbTransmissiya.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbTransmissiya.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbTransmissiya.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.cmbTransmissiya.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.cmbTransmissiya.FormattingEnabled = true;
+            this.cmbTransmissiya.Items.AddRange(new object[] {
+            "Avtomat",
+            "Mexaniki"});
+            this.cmbTransmissiya.Location = new System.Drawing.Point(560, 324);
+            this.cmbTransmissiya.Name = "cmbTransmissiya";
+            this.cmbTransmissiya.Size = new System.Drawing.Size(196, 29);
+            this.cmbTransmissiya.TabIndex = 8;
             // 
             // lblYerSayi
             // 
-            lblYerSayi.AutoSize = true;
-            lblYerSayi.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblYerSayi.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblYerSayi.Location = new System.Drawing.Point(339, 368);
-            lblYerSayi.Name = "lblYerSayi";
-            lblYerSayi.Size = new System.Drawing.Size(91, 17);
-            lblYerSayi.TabIndex = 227;
-            lblYerSayi.Text = "Oturacaq sayı";
+            this.lblYerSayi.AutoSize = true;
+            this.lblYerSayi.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblYerSayi.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblYerSayi.Location = new System.Drawing.Point(339, 368);
+            this.lblYerSayi.Name = "lblYerSayi";
+            this.lblYerSayi.TabIndex = 227;
+            this.lblYerSayi.Text = "Oturacaq sayı";
             // 
             // nudYerSayi
             // 
-            nudYerSayi.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            nudYerSayi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            nudYerSayi.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            nudYerSayi.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            nudYerSayi.Location = new System.Drawing.Point(340, 392);
-            nudYerSayi.Maximum = new decimal(new int[] { 50, 0, 0, 0 });
-            nudYerSayi.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
-            nudYerSayi.Name = "nudYerSayi";
-            nudYerSayi.Size = new System.Drawing.Size(196, 28);
-            nudYerSayi.TabIndex = 9;
-            nudYerSayi.Value = new decimal(new int[] { 5, 0, 0, 0 });
+            this.nudYerSayi.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.nudYerSayi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.nudYerSayi.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.nudYerSayi.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.nudYerSayi.Location = new System.Drawing.Point(340, 392);
+            this.nudYerSayi.Maximum = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
+            this.nudYerSayi.Minimum = new decimal(new int[] {
+            2,
+            0,
+            0,
+            0});
+            this.nudYerSayi.Name = "nudYerSayi";
+            this.nudYerSayi.Size = new System.Drawing.Size(196, 28);
+            this.nudYerSayi.TabIndex = 9;
+            this.nudYerSayi.Value = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
             // 
             // lblVeziyyet
             // 
-            lblVeziyyet.AutoSize = true;
-            lblVeziyyet.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            lblVeziyyet.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            lblVeziyyet.Location = new System.Drawing.Point(559, 368);
-            lblVeziyyet.Name = "lblVeziyyet";
-            lblVeziyyet.Size = new System.Drawing.Size(58, 17);
-            lblVeziyyet.TabIndex = 229;
-            lblVeziyyet.Text = "Vəziyyət";
+            this.lblVeziyyet.AutoSize = true;
+            this.lblVeziyyet.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblVeziyyet.ForeColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.lblVeziyyet.Location = new System.Drawing.Point(559, 368);
+            this.lblVeziyyet.Name = "lblVeziyyet";
+            this.lblVeziyyet.TabIndex = 229;
+            this.lblVeziyyet.Text = "Vəziyyət";
             // 
             // cmbVeziyyet
             // 
-            cmbVeziyyet.BackColor = System.Drawing.Color.FromArgb(249, 250, 251);
-            cmbVeziyyet.Cursor = System.Windows.Forms.Cursors.Hand;
-            cmbVeziyyet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cmbVeziyyet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            cmbVeziyyet.Font = new System.Drawing.Font("Segoe UI", 11.5F);
-            cmbVeziyyet.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            cmbVeziyyet.FormattingEnabled = true;
-            cmbVeziyyet.Items.AddRange(new object[] { "Mövcud", "Təmirdə", "İcarədə" });
-            cmbVeziyyet.Location = new System.Drawing.Point(560, 392);
-            cmbVeziyyet.Name = "cmbVeziyyet";
-            cmbVeziyyet.Size = new System.Drawing.Size(196, 28);
-            cmbVeziyyet.TabIndex = 10;
-            // 
-            // ofdSekil
-            // 
-            ofdSekil.Filter = "Şəkil faylları|*.jpg;*.jpeg;*.png;*.bmp;*.webp";
-            ofdSekil.Title = "Maşının şəklini seçin";
+            this.cmbVeziyyet.BackColor = AvtomobilIcaresi.Tema.Sahe;
+            this.cmbVeziyyet.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cmbVeziyyet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbVeziyyet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbVeziyyet.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.cmbVeziyyet.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.cmbVeziyyet.FormattingEnabled = true;
+            this.cmbVeziyyet.Items.AddRange(new object[] {
+            "Mövcud",
+            "Təmirdə",
+            "İcarədə"});
+            this.cmbVeziyyet.Location = new System.Drawing.Point(560, 392);
+            this.cmbVeziyyet.Name = "cmbVeziyyet";
+            this.cmbVeziyyet.Size = new System.Drawing.Size(196, 29);
+            this.cmbVeziyyet.TabIndex = 10;
             // 
             // MasinForm
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            BackColor = System.Drawing.Color.White;
-            CancelButton = btnLegv;
-            ClientSize = new System.Drawing.Size(780, 560);
-            Controls.Add(pnlBaslig);
-            Controls.Add(pnlAlt);
-            Controls.Add(lblSekilYoxdur);
-            Controls.Add(pbSekil);
-            Controls.Add(btnSekilSec);
-            Controls.Add(lblSekilQeyd);
-            Controls.Add(lblMarka);
-            Controls.Add(txtMarka);
-            Controls.Add(lblModel);
-            Controls.Add(txtModel);
-            Controls.Add(lblIl);
-            Controls.Add(nudIl);
-            Controls.Add(lblReng);
-            Controls.Add(txtReng);
-            Controls.Add(lblNomre);
-            Controls.Add(txtNomre);
-            Controls.Add(lblQiymet);
-            Controls.Add(nudQiymet);
-            Controls.Add(lblYanacaq);
-            Controls.Add(cmbYanacaq);
-            Controls.Add(lblTransmissiya);
-            Controls.Add(cmbTransmissiya);
-            Controls.Add(lblYerSayi);
-            Controls.Add(nudYerSayi);
-            Controls.Add(lblVeziyyet);
-            Controls.Add(cmbVeziyyet);
-            Font = new System.Drawing.Font("Segoe UI", 9F);
-            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            MinimizeBox = false;
-            Name = "MasinForm";
-            ShowInTaskbar = false;
-            StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "Yeni maşın əlavə et";
-            pnlBaslig.ResumeLayout(false);
-            pnlBaslig.PerformLayout();
-            pnlAlt.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pbSekil).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudIl).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudQiymet).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudYerSayi).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = AvtomobilIcaresi.Tema.Ag;
+            this.CancelButton = this.btnLegv;
+            this.ClientSize = new System.Drawing.Size(780, 560);
+            this.Controls.Add(this.pnlBaslig);
+            this.Controls.Add(this.pnlAlt);
+            this.Controls.Add(this.lblSekilYoxdur);
+            this.Controls.Add(this.pbSekil);
+            this.Controls.Add(this.btnSekilSec);
+            this.Controls.Add(this.lblSekilQeyd);
+            this.Controls.Add(this.lblMarka);
+            this.Controls.Add(this.txtMarka);
+            this.Controls.Add(this.lblModel);
+            this.Controls.Add(this.txtModel);
+            this.Controls.Add(this.lblIl);
+            this.Controls.Add(this.nudIl);
+            this.Controls.Add(this.lblReng);
+            this.Controls.Add(this.txtReng);
+            this.Controls.Add(this.lblNomre);
+            this.Controls.Add(this.txtNomre);
+            this.Controls.Add(this.lblQiymet);
+            this.Controls.Add(this.nudQiymet);
+            this.Controls.Add(this.lblYanacaq);
+            this.Controls.Add(this.cmbYanacaq);
+            this.Controls.Add(this.lblTransmissiya);
+            this.Controls.Add(this.cmbTransmissiya);
+            this.Controls.Add(this.lblYerSayi);
+            this.Controls.Add(this.nudYerSayi);
+            this.Controls.Add(this.lblVeziyyet);
+            this.Controls.Add(this.cmbVeziyyet);
+            this.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "MasinForm";
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Yeni maşın əlavə et";
+            // 
+            // ofdSekil
+            // 
+            this.ofdSekil.Filter = "Şəkil faylları|*.jpg;*.jpeg;*.png;*.bmp;*.webp";
+            this.ofdSekil.Title = "Maşının şəklini seçin";
+            this.pnlBaslig.ResumeLayout(false);
+            this.pnlBaslig.PerformLayout();
+            this.pnlAlt.ResumeLayout(false);
+            this.pnlAlt.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbSekil)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudIl)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudQiymet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudYerSayi)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         #endregion

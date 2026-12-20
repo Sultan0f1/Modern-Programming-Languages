@@ -100,7 +100,7 @@ namespace AvtomobilIcaresi
             this.cmbVeziyyet.Name = "cmbVeziyyet";
             this.cmbVeziyyet.Size = new System.Drawing.Size(180, 28);
             this.cmbVeziyyet.TabIndex = 1;
-            this.cmbVeziyyet.SelectedIndexChanged += new System.EventHandler(this.cmbVeziyyet_SelectedIndexChanged);
+            this.cmbVeziyyet.SelectedIndexChanged += new System.EventHandler(this.MasinlarSehifesi_VisibleChanged);
             //
             // lblAxtarisIkon
             //
@@ -124,7 +124,7 @@ namespace AvtomobilIcaresi
             this.txtAxtaris.PlaceholderText = "Marka, model və ya nömrə ilə axtar...";
             this.txtAxtaris.Size = new System.Drawing.Size(310, 29);
             this.txtAxtaris.TabIndex = 0;
-            this.txtAxtaris.TextChanged += new System.EventHandler(this.txtAxtaris_TextChanged);
+            this.txtAxtaris.TextChanged += new System.EventHandler(this.MasinlarSehifesi_VisibleChanged);
             //
             // pnlBosluq
             //
@@ -168,6 +168,7 @@ namespace AvtomobilIcaresi
             this.Controls.Add(this.pnlAlet);
             this.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.Name = "MasinlarSehifesi";
+            this.VisibleChanged += new System.EventHandler(this.MasinlarSehifesi_VisibleChanged);
             this.Size = new System.Drawing.Size(1062, 674);
             this.pnlAlet.ResumeLayout(false);
             this.pnlAlet.PerformLayout();
@@ -180,10 +181,10 @@ namespace AvtomobilIcaresi
         private System.Windows.Forms.Label lblAxtarisIkon;
         private System.Windows.Forms.TextBox txtAxtaris;
         private System.Windows.Forms.ComboBox cmbVeziyyet;
-        private System.Windows.Forms.Label lblSay;
+        public System.Windows.Forms.Label lblSay;
         private AvtomobilIcaresi.YumruDuyme btnYeniMasin;
         private System.Windows.Forms.Panel pnlBosluq;
-        private System.Windows.Forms.FlowLayoutPanel flpMasinlar;
-        private System.Windows.Forms.Label lblBos;
+        public System.Windows.Forms.FlowLayoutPanel flpMasinlar;
+        public System.Windows.Forms.Label lblBos;
     }
 }

@@ -16,7 +16,8 @@ namespace AvtomobilIcaresi
             // 1. Faylda saxlanan məlumatları yükləyirik
             Verilenler.Yukle();
 
-            // 2. Giriş pəncərəsi -> əsas pəncərə. Hesabdan çıxılsa, yenə girişə qayıdırıq.
+            // 2. Giriş pəncərəsi -> admin üçün EsasForm, müştəri üçün MusteriPaneliForm.
+            //    Hesabdan çıxılsa, yenə girişə qayıdırıq.
             while (true)
             {
                 GirisForm girisFormu = new GirisForm();
@@ -25,12 +26,27 @@ namespace AvtomobilIcaresi
                     break;      // Giriş pəncərəsi bağlandı - proqram bitir
                 }
 
-                EsasForm esasForm = new EsasForm();
-                Application.Run(esasForm);
-
-                if (!esasForm.HesabdanCixildi)
+                if (Verilenler.HazirkiMusteri == null)
                 {
-                    break;      // Pəncərə X ilə bağlandı - proqram bitir
+                    // Admin daxil olub
+                    EsasForm esasForm = new EsasForm();
+                    Application.Run(esasForm);
+
+                    if (esasForm.HesabdanCixildi == false)
+                    {
+                        break;  // Pəncərə X ilə bağlandı - proqram bitir
+                    }
+                }
+                else
+                {
+                    // Müştəri daxil olub
+                    MusteriPaneliForm musteriPaneli = new MusteriPaneliForm();
+                    Application.Run(musteriPaneli);
+
+                    if (musteriPaneli.HesabdanCixildi == false)
+                    {
+                        break;
+                    }
                 }
             }
         }

@@ -8,42 +8,45 @@ namespace AvtomobilIcaresi
     // Dizayn IdarePaneliSehifesi.Designer.cs faylındadır.
     public partial class IdarePaneliSehifesi : UserControl
     {
-        // Ay adlarının qısaldılmış yazılışı (1-ci ay = Yan)
-        private string[] ayAdlari = { "Yan", "Fev", "Mar", "Apr", "May", "İyn", "İyl", "Avq", "Sen", "Okt", "Noy", "Dek" };
-
         public IdarePaneliSehifesi()
         {
             InitializeComponent();
         }
 
-        // Səhifədəki bütün rəqəmləri və qrafikləri yenidən hesablayır
-        public void Yenile()
+        // ============================================================
+        // SƏHİFƏ GÖRÜNƏNDƏ (menyudan "İdarə paneli" seçiləndə) bütün rəqəmlər
+        // və qrafiklər yenidən hesablanır. Üç hissədən ibarətdir:
+        //   1) Yuxarıdakı 4 kart və sağdakı qısa məlumat
+        //   2) İki qrafik (aylıq gəlir və park vəziyyəti)
+        //   3) Aktiv icarələr cədvəli
+        // ============================================================
+        private void IdarePaneliSehifesi_VisibleChanged(object sender, EventArgs e)
         {
-            KartlariDoldur();
-            QrafikleriDoldur();
-            CedveliDoldur();
-        }
+            if (this.Visible == false)
+            {
+                return;
+            }
 
-        // ---------------------------------------------------------------
-        // 1. Yuxarıdakı 4 kart və sağdakı qısa məlumat
-        // ---------------------------------------------------------------
-        private void KartlariDoldur()
-        {
+            // ---------- 1. Kartlar ----------
             int movcudMasin = 0;
+            int icaredeMasin = 0;
             int temirdeMasin = 0;
             decimal qiymetlerCemi = 0;
 
             foreach (Masin masin in Verilenler.Masinlar)
             {
                 if (masin.Veziyyet == "Mövcud") movcudMasin++;
+                if (masin.Veziyyet == "İcarədə") icaredeMasin++;
                 if (masin.Veziyyet == "Təmirdə") temirdeMasin++;
                 qiymetlerCemi = qiymetlerCemi + masin.GunlukQiymet;
             }
 
             int aktivIcare = 0;
             int gecikenIcare = 0;
+            int umumiGelir = 0;
             foreach (Icare icare in Verilenler.Icareler)
             {
+                umumiGelir = umumiGelir + icare.UmumiMebleg;
                 if (icare.Aktivdir)
                 {
                     aktivIcare++;
@@ -58,13 +61,6 @@ namespace AvtomobilIcaresi
             lblKart1Deyer.Text = Verilenler.Masinlar.Count.ToString();
             lblKart2Deyer.Text = movcudMasin.ToString();
             lblKart3Deyer.Text = aktivIcare.ToString();
-
-            // Ümumi gəlir = bütün icarələrin məbləğlərinin cəmi
-            int umumiGelir = 0;
-            foreach (Icare icare in Verilenler.Icareler)
-            {
-                umumiGelir = umumiGelir + icare.UmumiMebleg;
-            }
             lblKart4Deyer.Text = umumiGelir + " ₼";
 
             lblSagMusteriDeyer.Text = Verilenler.Musteriler.Count.ToString();
@@ -80,14 +76,10 @@ namespace AvtomobilIcaresi
             {
                 lblSagOrtaQiymetDeyer.Text = "0 ₼";
             }
-        }
 
-        // ---------------------------------------------------------------
-        // 2. İki qrafik
-        // ---------------------------------------------------------------
-        private void QrafikleriDoldur()
-        {
-            // --- Aylıq gəlir qrafiki: son 6 ay ---
+            // ---------- 2. Qrafiklər ----------
+            // Aylıq gəlir qrafiki: son 6 ay
+            string[] ayAdlari = { "Yan", "Fev", "Mar", "Apr", "May", "İyn", "İyl", "Avq", "Sen", "Okt", "Noy", "Dek" };
             string[] etiketler = new string[6];
             decimal[] gelirler = new decimal[6];
 
@@ -108,40 +100,34 @@ namespace AvtomobilIcaresi
             }
             qrafikGelir.MelumatVer(etiketler, gelirler);
 
-            // --- Halqa qrafiki: park vəziyyəti ---
-            int movcud = 0;
-            int icarede = 0;
-            int temirde = 0;
-            foreach (Masin masin in Verilenler.Masinlar)
-            {
-                if (masin.Veziyyet == "Mövcud") movcud++;
-                if (masin.Veziyyet == "İcarədə") icarede++;
-                if (masin.Veziyyet == "Təmirdə") temirde++;
-            }
-
-            int[] say = { movcud, icarede, temirde };
+            // Halqa qrafiki: park vəziyyəti
+            int[] say = { movcudMasin, icaredeMasin, temirdeMasin };
             Color[] rengler = { Tema.Yasil, Tema.Qirmizi, Tema.Boz };
             donutDoluluq.MelumatVer(say, rengler, Verilenler.Masinlar.Count.ToString(), "maşın");
 
-            lblLegendMovcudDeyer.Text = movcud.ToString();
-            lblLegendIcaredeDeyer.Text = icarede.ToString();
-            lblLegendTemirdeDeyer.Text = temirde.ToString();
-        }
+            lblLegendMovcudDeyer.Text = movcudMasin.ToString();
+            lblLegendIcaredeDeyer.Text = icaredeMasin.ToString();
+            lblLegendTemirdeDeyer.Text = temirdeMasin.ToString();
 
-        // ---------------------------------------------------------------
-        // 3. Aktiv icarələr cədvəli
-        // ---------------------------------------------------------------
-        private void CedveliDoldur()
-        {
+            // ---------- 3. Aktiv icarələr cədvəli ----------
             dgvAktivIcareler.Rows.Clear();
 
             foreach (Icare icare in Verilenler.Icareler)
             {
-                if (!icare.Aktivdir) continue;
+                if (icare.Aktivdir == false) continue;
 
-                Masin masin = Verilenler.MasinTap(icare.MasinId);
-                Musteri musteri = Verilenler.MusteriTap(icare.MusteriId);
-                if (masin == null || musteri == null) continue;
+                // Maşın və müştərini Id-yə görə tapırıq
+                Masin tapilanMasin = null;
+                Musteri tapilanMusteri = null;
+                foreach (Masin m in Verilenler.Masinlar)
+                {
+                    if (m.Id == icare.MasinId) tapilanMasin = m;
+                }
+                foreach (Musteri k in Verilenler.Musteriler)
+                {
+                    if (k.Id == icare.MusteriId) tapilanMusteri = k;
+                }
+                if (tapilanMasin == null || tapilanMusteri == null) continue;
 
                 int qalanGun = (icare.BitmeTarixi.Date - DateTime.Today).Days;
                 string qalanYazi;
@@ -155,9 +141,9 @@ namespace AvtomobilIcaresi
                 }
 
                 int sira = dgvAktivIcareler.Rows.Add(
-                    masin.Marka + " " + masin.Model,
-                    masin.NomreNisani,
-                    musteri.AdSoyad,
+                    tapilanMasin.Marka + " " + tapilanMasin.Model,
+                    tapilanMasin.NomreNisani,
+                    tapilanMusteri.AdSoyad,
                     icare.BaslamaTarixi.ToString("dd.MM.yyyy"),
                     icare.BitmeTarixi.ToString("dd.MM.yyyy"),
                     qalanYazi,

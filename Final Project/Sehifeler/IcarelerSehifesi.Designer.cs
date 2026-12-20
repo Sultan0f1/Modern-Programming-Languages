@@ -98,7 +98,7 @@ namespace AvtomobilIcaresi
             this.txtAxtaris.PlaceholderText = "Maşın və ya müştəri axtar...";
             this.txtAxtaris.Size = new System.Drawing.Size(260, 29);
             this.txtAxtaris.TabIndex = 1;
-            this.txtAxtaris.TextChanged += new System.EventHandler(this.txtAxtaris_TextChanged);
+            this.txtAxtaris.TextChanged += new System.EventHandler(this.IcarelerSehifesi_VisibleChanged);
             // 
             // cmbFiltr
             // 
@@ -116,7 +116,7 @@ namespace AvtomobilIcaresi
             this.cmbFiltr.Name = "cmbFiltr";
             this.cmbFiltr.Size = new System.Drawing.Size(150, 28);
             this.cmbFiltr.TabIndex = 2;
-            this.cmbFiltr.SelectedIndexChanged += new System.EventHandler(this.cmbFiltr_SelectedIndexChanged);
+            this.cmbFiltr.SelectedIndexChanged += new System.EventHandler(this.IcarelerSehifesi_VisibleChanged);
             // 
             // lblSay
             // 
@@ -376,6 +376,7 @@ namespace AvtomobilIcaresi
             this.Controls.Add(this.pnlAlet);
             this.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.Name = "IcarelerSehifesi";
+            this.VisibleChanged += new System.EventHandler(this.IcarelerSehifesi_VisibleChanged);
             this.Size = new System.Drawing.Size(1062, 674);
             this.pnlAlet.ResumeLayout(false);
             this.pnlAlet.PerformLayout();

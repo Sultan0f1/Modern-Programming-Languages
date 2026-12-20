@@ -28,371 +28,399 @@ namespace AvtomobilIcaresi
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EsasForm));
-            pnlSol = new System.Windows.Forms.Panel();
-            pnlGosterici = new System.Windows.Forms.Panel();
-            btnCixis = new YumruDuyme();
-            btnIcareler = new YumruDuyme();
-            btnMusteriler = new YumruDuyme();
-            btnMasinlar = new YumruDuyme();
-            btnIdarePaneli = new YumruDuyme();
-            lblMenyu = new System.Windows.Forms.Label();
-            lblLogoAlt = new System.Windows.Forms.Label();
-            lblLogoAd = new System.Windows.Forms.Label();
-            pnlUst = new System.Windows.Forms.Panel();
-            lblAdmin = new System.Windows.Forms.Label();
-            lblTarix = new System.Windows.Forms.Label();
-            lblSehifeAlt = new System.Windows.Forms.Label();
-            lblSehifeBasligi = new System.Windows.Forms.Label();
-            pnlUstXett = new System.Windows.Forms.Panel();
-            pnlMezmun = new System.Windows.Forms.Panel();
-            idarePaneliSehifesi = new IdarePaneliSehifesi();
-            masinlarSehifesi = new MasinlarSehifesi();
-            musterilerSehifesi = new MusterilerSehifesi();
-            icarelerSehifesi = new IcarelerSehifesi();
-            pictureBox1 = new System.Windows.Forms.PictureBox();
-            pnlSol.SuspendLayout();
-            pnlUst.SuspendLayout();
-            pnlMezmun.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            SuspendLayout();
-            // 
+            this.pnlSol = new System.Windows.Forms.Panel();
+            this.btnCixis = new AvtomobilIcaresi.YumruDuyme();
+            this.pnlGosterici = new System.Windows.Forms.Panel();
+            this.btnIcareler = new AvtomobilIcaresi.YumruDuyme();
+            this.btnAdminProfil = new AvtomobilIcaresi.YumruDuyme();
+            this.btnMusteriler = new AvtomobilIcaresi.YumruDuyme();
+            this.btnMasinlar = new AvtomobilIcaresi.YumruDuyme();
+            this.btnIdarePaneli = new AvtomobilIcaresi.YumruDuyme();
+            this.lblMenyu = new System.Windows.Forms.Label();
+            this.lblLogoAlt = new System.Windows.Forms.Label();
+            this.lblLogoAd = new System.Windows.Forms.Label();
+            this.pbLogo = new System.Windows.Forms.PictureBox();
+            this.pnlUst = new System.Windows.Forms.Panel();
+            this.lblAdmin = new System.Windows.Forms.Label();
+            this.lblTarix = new System.Windows.Forms.Label();
+            this.lblSehifeAlt = new System.Windows.Forms.Label();
+            this.lblSehifeBasligi = new System.Windows.Forms.Label();
+            this.pnlUstXett = new System.Windows.Forms.Panel();
+            this.pnlMezmun = new System.Windows.Forms.Panel();
+            this.idarePaneliSehifesi = new AvtomobilIcaresi.IdarePaneliSehifesi();
+            this.masinlarSehifesi = new AvtomobilIcaresi.MasinlarSehifesi();
+            this.musterilerSehifesi = new AvtomobilIcaresi.MusterilerSehifesi();
+            this.icarelerSehifesi = new AvtomobilIcaresi.IcarelerSehifesi();
+            this.adminProfilSehifesi = new AvtomobilIcaresi.AdminProfilSehifesi();
+            this.pnlSol.SuspendLayout();
+            this.pnlUst.SuspendLayout();
+            this.pnlMezmun.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).BeginInit();
+            this.SuspendLayout();
+            //
             // pnlSol
-            // 
-            pnlSol.BackColor = System.Drawing.Color.Black;
-            pnlSol.Controls.Add(pictureBox1);
-            pnlSol.Controls.Add(btnCixis);
-            pnlSol.Controls.Add(btnIcareler);
-            pnlSol.Controls.Add(btnMusteriler);
-            pnlSol.Controls.Add(btnMasinlar);
-            pnlSol.Controls.Add(btnIdarePaneli);
-            pnlSol.Controls.Add(pnlGosterici);
-            pnlSol.Controls.Add(lblMenyu);
-            pnlSol.Controls.Add(lblLogoAlt);
-            pnlSol.Controls.Add(lblLogoAd);
-            pnlSol.Dock = System.Windows.Forms.DockStyle.Left;
-            pnlSol.Location = new System.Drawing.Point(0, 0);
-            pnlSol.Name = "pnlSol";
-            pnlSol.Size = new System.Drawing.Size(250, 800);
-            pnlSol.TabIndex = 0;
-            // 
-            // pnlGosterici
-            // 
-            pnlGosterici.BackColor = System.Drawing.Color.FromArgb(245, 158, 11);
-            pnlGosterici.Location = new System.Drawing.Point(0, 140);
-            pnlGosterici.Name = "pnlGosterici";
-            pnlGosterici.Size = new System.Drawing.Size(4, 50);
-            pnlGosterici.TabIndex = 11;
-            // 
+            //
+            this.pnlSol.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.pnlSol.Controls.Add(this.btnCixis);
+            this.pnlSol.Controls.Add(this.pnlGosterici);
+            this.pnlSol.Controls.Add(this.btnIcareler);
+            this.pnlSol.Controls.Add(this.btnAdminProfil);
+            this.pnlSol.Controls.Add(this.btnMusteriler);
+            this.pnlSol.Controls.Add(this.btnMasinlar);
+            this.pnlSol.Controls.Add(this.btnIdarePaneli);
+            this.pnlSol.Controls.Add(this.lblMenyu);
+            this.pnlSol.Controls.Add(this.lblLogoAlt);
+            this.pnlSol.Controls.Add(this.lblLogoAd);
+            this.pnlSol.Controls.Add(this.pbLogo);
+            this.pnlSol.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlSol.Location = new System.Drawing.Point(0, 0);
+            this.pnlSol.Name = "pnlSol";
+            this.pnlSol.Size = new System.Drawing.Size(250, 800);
+            this.pnlSol.TabIndex = 0;
+            //
             // btnCixis
-            // 
-            btnCixis.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            btnCixis.BackColor = System.Drawing.Color.Black;
-            btnCixis.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnCixis.FlatAppearance.BorderSize = 0;
-            btnCixis.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            btnCixis.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            btnCixis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnCixis.Font = new System.Drawing.Font("Segoe UI", 11F);
-            btnCixis.ForeColor = System.Drawing.Color.FromArgb(248, 113, 113);
-            btnCixis.Location = new System.Drawing.Point(0, 730);
-            btnCixis.Name = "btnCixis";
-            btnCixis.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
-            btnCixis.Size = new System.Drawing.Size(250, 50);
-            btnCixis.TabIndex = 4;
-            btnCixis.Text = "\u23fb   Hesabdan çıx";
-            btnCixis.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            btnCixis.UseVisualStyleBackColor = false;
-            btnCixis.Yumruluq = 0;
-            btnCixis.Click += btnCixis_Click;
-            // 
+            //
+            this.btnCixis.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnCixis.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.btnCixis.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCixis.FlatAppearance.BorderSize = 0;
+            this.btnCixis.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnCixis.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.TundHover;
+            this.btnCixis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCixis.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnCixis.ForeColor = AvtomobilIcaresi.Tema.QirmiziYumsaq;
+            this.btnCixis.Location = new System.Drawing.Point(0, 730);
+            this.btnCixis.Name = "btnCixis";
+            this.btnCixis.Yumruluq = 0;
+            this.btnCixis.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
+            this.btnCixis.Size = new System.Drawing.Size(250, 50);
+            this.btnCixis.TabIndex = 4;
+            this.btnCixis.Text = "⏻   Hesabdan çıx";
+            this.btnCixis.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCixis.UseVisualStyleBackColor = false;
+            this.btnCixis.Click += new System.EventHandler(this.btnCixis_Click);
+            //
+            // pnlGosterici
+            //
+            this.pnlGosterici.BackColor = AvtomobilIcaresi.Tema.Esas;
+            this.pnlGosterici.Location = new System.Drawing.Point(0, 140);
+            this.pnlGosterici.Name = "pnlGosterici";
+            this.pnlGosterici.Size = new System.Drawing.Size(5, 50);
+            this.pnlGosterici.TabIndex = 9;
+            //
             // btnIcareler
-            // 
-            btnIcareler.BackColor = System.Drawing.Color.Black;
-            btnIcareler.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnIcareler.FlatAppearance.BorderSize = 0;
-            btnIcareler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            btnIcareler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            btnIcareler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnIcareler.Font = new System.Drawing.Font("Segoe UI", 11F);
-            btnIcareler.ForeColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            btnIcareler.Location = new System.Drawing.Point(0, 305);
-            btnIcareler.Name = "btnIcareler";
-            btnIcareler.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
-            btnIcareler.Size = new System.Drawing.Size(250, 50);
-            btnIcareler.TabIndex = 3;
-            btnIcareler.Text = "📋   İcarələr";
-            btnIcareler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            btnIcareler.UseVisualStyleBackColor = false;
-            btnIcareler.Yumruluq = 0;
-            btnIcareler.Click += btnIcareler_Click;
-            // 
+            //
+            this.btnIcareler.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.btnIcareler.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnIcareler.FlatAppearance.BorderSize = 0;
+            this.btnIcareler.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnIcareler.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.TundHover;
+            this.btnIcareler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnIcareler.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnIcareler.ForeColor = AvtomobilIcaresi.Tema.Xett;
+            this.btnIcareler.Location = new System.Drawing.Point(0, 305);
+            this.btnIcareler.Name = "btnIcareler";
+            this.btnIcareler.Yumruluq = 0;
+            this.btnIcareler.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
+            this.btnIcareler.Size = new System.Drawing.Size(250, 50);
+            this.btnIcareler.TabIndex = 3;
+            this.btnIcareler.Text = "📋   İcarələr";
+            this.btnIcareler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnIcareler.UseVisualStyleBackColor = false;
+            this.btnIcareler.Click += new System.EventHandler(this.btnIcareler_Click);
+            //
+            // btnAdminProfil
+            //
+            this.btnAdminProfil.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.btnAdminProfil.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAdminProfil.FlatAppearance.BorderSize = 0;
+            this.btnAdminProfil.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnAdminProfil.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.TundHover;
+            this.btnAdminProfil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAdminProfil.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnAdminProfil.ForeColor = AvtomobilIcaresi.Tema.Xett;
+            this.btnAdminProfil.Location = new System.Drawing.Point(0, 360);
+            this.btnAdminProfil.Name = "btnAdminProfil";
+            this.btnAdminProfil.Yumruluq = 0;
+            this.btnAdminProfil.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
+            this.btnAdminProfil.Size = new System.Drawing.Size(250, 50);
+            this.btnAdminProfil.TabIndex = 9;
+            this.btnAdminProfil.Text = "⚙   Profilim";
+            this.btnAdminProfil.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAdminProfil.UseVisualStyleBackColor = false;
+            this.btnAdminProfil.Click += new System.EventHandler(this.btnAdminProfil_Click);
+            //
             // btnMusteriler
-            // 
-            btnMusteriler.BackColor = System.Drawing.Color.Black;
-            btnMusteriler.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnMusteriler.FlatAppearance.BorderSize = 0;
-            btnMusteriler.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            btnMusteriler.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            btnMusteriler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnMusteriler.Font = new System.Drawing.Font("Segoe UI", 11F);
-            btnMusteriler.ForeColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            btnMusteriler.Location = new System.Drawing.Point(0, 250);
-            btnMusteriler.Name = "btnMusteriler";
-            btnMusteriler.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
-            btnMusteriler.Size = new System.Drawing.Size(250, 50);
-            btnMusteriler.TabIndex = 2;
-            btnMusteriler.Text = "👥   Müştərilər";
-            btnMusteriler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            btnMusteriler.UseVisualStyleBackColor = false;
-            btnMusteriler.Yumruluq = 0;
-            btnMusteriler.Click += btnMusteriler_Click;
-            // 
+            //
+            this.btnMusteriler.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.btnMusteriler.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMusteriler.FlatAppearance.BorderSize = 0;
+            this.btnMusteriler.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnMusteriler.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.TundHover;
+            this.btnMusteriler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMusteriler.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnMusteriler.ForeColor = AvtomobilIcaresi.Tema.Xett;
+            this.btnMusteriler.Location = new System.Drawing.Point(0, 250);
+            this.btnMusteriler.Name = "btnMusteriler";
+            this.btnMusteriler.Yumruluq = 0;
+            this.btnMusteriler.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
+            this.btnMusteriler.Size = new System.Drawing.Size(250, 50);
+            this.btnMusteriler.TabIndex = 2;
+            this.btnMusteriler.Text = "👥   Müştərilər";
+            this.btnMusteriler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMusteriler.UseVisualStyleBackColor = false;
+            this.btnMusteriler.Click += new System.EventHandler(this.btnMusteriler_Click);
+            //
             // btnMasinlar
-            // 
-            btnMasinlar.BackColor = System.Drawing.Color.Black;
-            btnMasinlar.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnMasinlar.FlatAppearance.BorderSize = 0;
-            btnMasinlar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            btnMasinlar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            btnMasinlar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnMasinlar.Font = new System.Drawing.Font("Segoe UI", 11F);
-            btnMasinlar.ForeColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            btnMasinlar.Location = new System.Drawing.Point(0, 195);
-            btnMasinlar.Name = "btnMasinlar";
-            btnMasinlar.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
-            btnMasinlar.Size = new System.Drawing.Size(250, 50);
-            btnMasinlar.TabIndex = 1;
-            btnMasinlar.Text = "🚗   Maşınlar";
-            btnMasinlar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            btnMasinlar.UseVisualStyleBackColor = false;
-            btnMasinlar.Yumruluq = 0;
-            btnMasinlar.Click += btnMasinlar_Click;
-            // 
+            //
+            this.btnMasinlar.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.btnMasinlar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMasinlar.FlatAppearance.BorderSize = 0;
+            this.btnMasinlar.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnMasinlar.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.TundHover;
+            this.btnMasinlar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMasinlar.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnMasinlar.ForeColor = AvtomobilIcaresi.Tema.Xett;
+            this.btnMasinlar.Location = new System.Drawing.Point(0, 195);
+            this.btnMasinlar.Name = "btnMasinlar";
+            this.btnMasinlar.Yumruluq = 0;
+            this.btnMasinlar.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
+            this.btnMasinlar.Size = new System.Drawing.Size(250, 50);
+            this.btnMasinlar.TabIndex = 1;
+            this.btnMasinlar.Text = "🚗   Maşınlar";
+            this.btnMasinlar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMasinlar.UseVisualStyleBackColor = false;
+            this.btnMasinlar.Click += new System.EventHandler(this.btnMasinlar_Click);
+            //
             // btnIdarePaneli
-            // 
-            btnIdarePaneli.BackColor = System.Drawing.Color.Black;
-            btnIdarePaneli.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnIdarePaneli.FlatAppearance.BorderSize = 0;
-            btnIdarePaneli.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(55, 65, 81);
-            btnIdarePaneli.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            btnIdarePaneli.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnIdarePaneli.Font = new System.Drawing.Font("Segoe UI", 11F);
-            btnIdarePaneli.ForeColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            btnIdarePaneli.Location = new System.Drawing.Point(0, 140);
-            btnIdarePaneli.Name = "btnIdarePaneli";
-            btnIdarePaneli.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
-            btnIdarePaneli.Size = new System.Drawing.Size(250, 50);
-            btnIdarePaneli.TabIndex = 0;
-            btnIdarePaneli.Text = "📊   İdarə paneli";
-            btnIdarePaneli.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            btnIdarePaneli.UseVisualStyleBackColor = false;
-            btnIdarePaneli.Yumruluq = 0;
-            btnIdarePaneli.Click += btnIdarePaneli_Click;
-            // 
+            //
+            this.btnIdarePaneli.BackColor = AvtomobilIcaresi.Tema.Qara;
+            this.btnIdarePaneli.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnIdarePaneli.FlatAppearance.BorderSize = 0;
+            this.btnIdarePaneli.FlatAppearance.MouseDownBackColor = AvtomobilIcaresi.Tema.YaziOrta;
+            this.btnIdarePaneli.FlatAppearance.MouseOverBackColor = AvtomobilIcaresi.Tema.TundHover;
+            this.btnIdarePaneli.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnIdarePaneli.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnIdarePaneli.ForeColor = AvtomobilIcaresi.Tema.Xett;
+            this.btnIdarePaneli.Location = new System.Drawing.Point(0, 140);
+            this.btnIdarePaneli.Name = "btnIdarePaneli";
+            this.btnIdarePaneli.Yumruluq = 0;
+            this.btnIdarePaneli.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
+            this.btnIdarePaneli.Size = new System.Drawing.Size(250, 50);
+            this.btnIdarePaneli.TabIndex = 0;
+            this.btnIdarePaneli.Text = "📊   İdarə paneli";
+            this.btnIdarePaneli.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnIdarePaneli.UseVisualStyleBackColor = false;
+            this.btnIdarePaneli.Click += new System.EventHandler(this.btnIdarePaneli_Click);
+            //
             // lblMenyu
-            // 
-            lblMenyu.AutoSize = true;
-            lblMenyu.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            lblMenyu.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
-            lblMenyu.Location = new System.Drawing.Point(28, 112);
-            lblMenyu.Name = "lblMenyu";
-            lblMenyu.Size = new System.Drawing.Size(49, 15);
-            lblMenyu.TabIndex = 8;
-            lblMenyu.Text = "MENYU";
-            // 
+            //
+            this.lblMenyu.AutoSize = true;
+            this.lblMenyu.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblMenyu.ForeColor = AvtomobilIcaresi.Tema.YaziBoz;
+            this.lblMenyu.Location = new System.Drawing.Point(28, 112);
+            this.lblMenyu.Name = "lblMenyu";
+            this.lblMenyu.Size = new System.Drawing.Size(50, 15);
+            this.lblMenyu.TabIndex = 8;
+            this.lblMenyu.Text = "MENYU";
+            //
             // lblLogoAlt
-            // 
-            lblLogoAlt.AutoSize = true;
-            lblLogoAlt.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lblLogoAlt.ForeColor = System.Drawing.Color.FromArgb(156, 163, 175);
-            lblLogoAlt.Location = new System.Drawing.Point(131, 46);
-            lblLogoAlt.Name = "lblLogoAlt";
-            lblLogoAlt.Size = new System.Drawing.Size(96, 15);
-            lblLogoAlt.TabIndex = 7;
-            lblLogoAlt.Text = "İcarə idarəetməsi";
-            // 
+            //
+            this.lblLogoAlt.AutoSize = true;
+            this.lblLogoAlt.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblLogoAlt.ForeColor = AvtomobilIcaresi.Tema.YaziAcig;
+            this.lblLogoAlt.Location = new System.Drawing.Point(131, 46);
+            this.lblLogoAlt.Name = "lblLogoAlt";
+            this.lblLogoAlt.Size = new System.Drawing.Size(100, 15);
+            this.lblLogoAlt.TabIndex = 7;
+            this.lblLogoAlt.Text = "İcarə idarəetməsi";
+            //
             // lblLogoAd
+            //
+            this.lblLogoAd.AutoSize = true;
+            this.lblLogoAd.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 17F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblLogoAd.ForeColor = System.Drawing.Color.White;
+            this.lblLogoAd.Location = new System.Drawing.Point(120, 12);
+            this.lblLogoAd.Name = "lblLogoAd";
+            this.lblLogoAd.Size = new System.Drawing.Size(110, 31);
+            this.lblLogoAd.TabIndex = 6;
+            this.lblLogoAd.Text = "AutoRent";
             // 
-            lblLogoAd.AutoSize = true;
-            lblLogoAd.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
-            lblLogoAd.ForeColor = System.Drawing.Color.White;
-            lblLogoAd.Location = new System.Drawing.Point(120, 12);
-            lblLogoAd.Name = "lblLogoAd";
-            lblLogoAd.Size = new System.Drawing.Size(116, 31);
-            lblLogoAd.TabIndex = 6;
-            lblLogoAd.Text = "AutoRent";
+            // pbLogo
             // 
+            this.pbLogo.Image = ((System.Drawing.Image)(resources.GetObject("pbLogo.Image")));
+            this.pbLogo.Location = new System.Drawing.Point(3, 3);
+            this.pbLogo.Name = "pbLogo";
+            this.pbLogo.Size = new System.Drawing.Size(122, 106);
+            this.pbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbLogo.TabIndex = 10;
+            this.pbLogo.TabStop = false;
+            //
             // pnlUst
-            // 
-            pnlUst.BackColor = System.Drawing.Color.White;
-            pnlUst.Controls.Add(lblAdmin);
-            pnlUst.Controls.Add(lblTarix);
-            pnlUst.Controls.Add(lblSehifeAlt);
-            pnlUst.Controls.Add(lblSehifeBasligi);
-            pnlUst.Controls.Add(pnlUstXett);
-            pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
-            pnlUst.Location = new System.Drawing.Point(250, 0);
-            pnlUst.Name = "pnlUst";
-            pnlUst.Size = new System.Drawing.Size(1110, 78);
-            pnlUst.TabIndex = 1;
-            // 
+            //
+            this.pnlUst.BackColor = AvtomobilIcaresi.Tema.Ag;
+            this.pnlUst.Controls.Add(this.lblAdmin);
+            this.pnlUst.Controls.Add(this.lblTarix);
+            this.pnlUst.Controls.Add(this.lblSehifeAlt);
+            this.pnlUst.Controls.Add(this.lblSehifeBasligi);
+            this.pnlUst.Controls.Add(this.pnlUstXett);
+            this.pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlUst.Location = new System.Drawing.Point(250, 0);
+            this.pnlUst.Name = "pnlUst";
+            this.pnlUst.Size = new System.Drawing.Size(1110, 78);
+            this.pnlUst.TabIndex = 1;
+            //
             // lblAdmin
-            // 
-            lblAdmin.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            lblAdmin.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            lblAdmin.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
-            lblAdmin.Location = new System.Drawing.Point(780, 42);
-            lblAdmin.Name = "lblAdmin";
-            lblAdmin.Size = new System.Drawing.Size(300, 20);
-            lblAdmin.TabIndex = 3;
-            lblAdmin.Text = "👤  Administrator";
-            lblAdmin.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
+            //
+            this.lblAdmin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblAdmin.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblAdmin.ForeColor = AvtomobilIcaresi.Tema.YaziBoz;
+            this.lblAdmin.Location = new System.Drawing.Point(780, 42);
+            this.lblAdmin.Name = "lblAdmin";
+            this.lblAdmin.Size = new System.Drawing.Size(300, 20);
+            this.lblAdmin.TabIndex = 3;
+            this.lblAdmin.Text = "👤  Administrator";
+            this.lblAdmin.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            //
             // lblTarix
-            // 
-            lblTarix.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            lblTarix.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
-            lblTarix.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            lblTarix.Location = new System.Drawing.Point(780, 16);
-            lblTarix.Name = "lblTarix";
-            lblTarix.Size = new System.Drawing.Size(300, 24);
-            lblTarix.TabIndex = 2;
-            lblTarix.Text = "06 dekabr 2026";
-            lblTarix.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
+            //
+            this.lblTarix.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTarix.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblTarix.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.lblTarix.Location = new System.Drawing.Point(780, 16);
+            this.lblTarix.Name = "lblTarix";
+            this.lblTarix.Size = new System.Drawing.Size(300, 24);
+            this.lblTarix.TabIndex = 2;
+            this.lblTarix.Text = "06 dekabr 2026";
+            this.lblTarix.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            //
             // lblSehifeAlt
-            // 
-            lblSehifeAlt.AutoSize = true;
-            lblSehifeAlt.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            lblSehifeAlt.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
-            lblSehifeAlt.Location = new System.Drawing.Point(30, 46);
-            lblSehifeAlt.Name = "lblSehifeAlt";
-            lblSehifeAlt.Size = new System.Drawing.Size(169, 17);
-            lblSehifeAlt.TabIndex = 1;
-            lblSehifeAlt.Text = "Ümumi vəziyyət və statistika";
-            // 
+            //
+            this.lblSehifeAlt.AutoSize = true;
+            this.lblSehifeAlt.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblSehifeAlt.ForeColor = AvtomobilIcaresi.Tema.YaziBoz;
+            this.lblSehifeAlt.Location = new System.Drawing.Point(30, 46);
+            this.lblSehifeAlt.Name = "lblSehifeAlt";
+            this.lblSehifeAlt.Size = new System.Drawing.Size(200, 17);
+            this.lblSehifeAlt.TabIndex = 1;
+            this.lblSehifeAlt.Text = "Ümumi vəziyyət və statistika";
+            //
             // lblSehifeBasligi
-            // 
-            lblSehifeBasligi.AutoSize = true;
-            lblSehifeBasligi.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
-            lblSehifeBasligi.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            lblSehifeBasligi.Location = new System.Drawing.Point(26, 12);
-            lblSehifeBasligi.Name = "lblSehifeBasligi";
-            lblSehifeBasligi.Size = new System.Drawing.Size(140, 31);
-            lblSehifeBasligi.TabIndex = 0;
-            lblSehifeBasligi.Text = "İdarə paneli";
-            // 
+            //
+            this.lblSehifeBasligi.AutoSize = true;
+            this.lblSehifeBasligi.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 17F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblSehifeBasligi.ForeColor = AvtomobilIcaresi.Tema.Tund;
+            this.lblSehifeBasligi.Location = new System.Drawing.Point(26, 12);
+            this.lblSehifeBasligi.Name = "lblSehifeBasligi";
+            this.lblSehifeBasligi.Size = new System.Drawing.Size(150, 31);
+            this.lblSehifeBasligi.TabIndex = 0;
+            this.lblSehifeBasligi.Text = "İdarə paneli";
+            //
             // pnlUstXett
-            // 
-            pnlUstXett.BackColor = System.Drawing.Color.FromArgb(229, 231, 235);
-            pnlUstXett.Dock = System.Windows.Forms.DockStyle.Bottom;
-            pnlUstXett.Location = new System.Drawing.Point(0, 77);
-            pnlUstXett.Name = "pnlUstXett";
-            pnlUstXett.Size = new System.Drawing.Size(1110, 1);
-            pnlUstXett.TabIndex = 4;
-            // 
+            //
+            this.pnlUstXett.BackColor = AvtomobilIcaresi.Tema.Xett;
+            this.pnlUstXett.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlUstXett.Location = new System.Drawing.Point(0, 77);
+            this.pnlUstXett.Name = "pnlUstXett";
+            this.pnlUstXett.Size = new System.Drawing.Size(1110, 1);
+            this.pnlUstXett.TabIndex = 4;
+            //
             // pnlMezmun
-            // 
-            pnlMezmun.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            pnlMezmun.Controls.Add(idarePaneliSehifesi);
-            pnlMezmun.Controls.Add(masinlarSehifesi);
-            pnlMezmun.Controls.Add(musterilerSehifesi);
-            pnlMezmun.Controls.Add(icarelerSehifesi);
-            pnlMezmun.Dock = System.Windows.Forms.DockStyle.Fill;
-            pnlMezmun.Location = new System.Drawing.Point(250, 78);
-            pnlMezmun.Name = "pnlMezmun";
-            pnlMezmun.Padding = new System.Windows.Forms.Padding(24);
-            pnlMezmun.Size = new System.Drawing.Size(1110, 722);
-            pnlMezmun.TabIndex = 2;
-            // 
+            //
+            this.pnlMezmun.BackColor = AvtomobilIcaresi.Tema.Fon;
+            this.pnlMezmun.Controls.Add(this.idarePaneliSehifesi);
+            this.pnlMezmun.Controls.Add(this.masinlarSehifesi);
+            this.pnlMezmun.Controls.Add(this.musterilerSehifesi);
+            this.pnlMezmun.Controls.Add(this.icarelerSehifesi);
+            this.pnlMezmun.Controls.Add(this.adminProfilSehifesi);
+            this.pnlMezmun.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlMezmun.Location = new System.Drawing.Point(250, 78);
+            this.pnlMezmun.Name = "pnlMezmun";
+            this.pnlMezmun.Padding = new System.Windows.Forms.Padding(24);
+            this.pnlMezmun.Size = new System.Drawing.Size(1110, 722);
+            this.pnlMezmun.TabIndex = 2;
+            //
             // idarePaneliSehifesi
-            // 
-            idarePaneliSehifesi.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            idarePaneliSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
-            idarePaneliSehifesi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            idarePaneliSehifesi.Location = new System.Drawing.Point(24, 24);
-            idarePaneliSehifesi.Name = "idarePaneliSehifesi";
-            idarePaneliSehifesi.Size = new System.Drawing.Size(1062, 674);
-            idarePaneliSehifesi.TabIndex = 0;
-            // 
+            //
+            this.idarePaneliSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.idarePaneliSehifesi.Location = new System.Drawing.Point(24, 24);
+            this.idarePaneliSehifesi.Name = "idarePaneliSehifesi";
+            this.idarePaneliSehifesi.Size = new System.Drawing.Size(1062, 674);
+            this.idarePaneliSehifesi.TabIndex = 0;
+            //
             // masinlarSehifesi
-            // 
-            masinlarSehifesi.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            masinlarSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
-            masinlarSehifesi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            masinlarSehifesi.Location = new System.Drawing.Point(24, 24);
-            masinlarSehifesi.Name = "masinlarSehifesi";
-            masinlarSehifesi.Size = new System.Drawing.Size(1062, 674);
-            masinlarSehifesi.TabIndex = 1;
-            masinlarSehifesi.Visible = false;
-            // 
+            //
+            this.masinlarSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.masinlarSehifesi.Location = new System.Drawing.Point(24, 24);
+            this.masinlarSehifesi.Name = "masinlarSehifesi";
+            this.masinlarSehifesi.Size = new System.Drawing.Size(1062, 674);
+            this.masinlarSehifesi.TabIndex = 1;
+            this.masinlarSehifesi.Visible = false;
+            //
             // musterilerSehifesi
-            // 
-            musterilerSehifesi.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            musterilerSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
-            musterilerSehifesi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            musterilerSehifesi.Location = new System.Drawing.Point(24, 24);
-            musterilerSehifesi.Name = "musterilerSehifesi";
-            musterilerSehifesi.Size = new System.Drawing.Size(1062, 674);
-            musterilerSehifesi.TabIndex = 2;
-            musterilerSehifesi.Visible = false;
-            // 
+            //
+            this.musterilerSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.musterilerSehifesi.Location = new System.Drawing.Point(24, 24);
+            this.musterilerSehifesi.Name = "musterilerSehifesi";
+            this.musterilerSehifesi.Size = new System.Drawing.Size(1062, 674);
+            this.musterilerSehifesi.TabIndex = 2;
+            this.musterilerSehifesi.Visible = false;
+            //
             // icarelerSehifesi
-            // 
-            icarelerSehifesi.BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            icarelerSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
-            icarelerSehifesi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            icarelerSehifesi.Location = new System.Drawing.Point(24, 24);
-            icarelerSehifesi.Name = "icarelerSehifesi";
-            icarelerSehifesi.Size = new System.Drawing.Size(1062, 674);
-            icarelerSehifesi.TabIndex = 3;
-            icarelerSehifesi.Visible = false;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = (System.Drawing.Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new System.Drawing.Point(3, 3);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new System.Drawing.Size(122, 106);
-            pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 10;
-            pictureBox1.TabStop = false;
-            // 
+            //
+            this.icarelerSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.icarelerSehifesi.Location = new System.Drawing.Point(24, 24);
+            this.icarelerSehifesi.Name = "icarelerSehifesi";
+            this.icarelerSehifesi.Size = new System.Drawing.Size(1062, 674);
+            this.icarelerSehifesi.TabIndex = 3;
+            this.icarelerSehifesi.Visible = false;
+            //
+            // adminProfilSehifesi
+            //
+            this.adminProfilSehifesi.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.adminProfilSehifesi.Location = new System.Drawing.Point(24, 24);
+            this.adminProfilSehifesi.Name = "adminProfilSehifesi";
+            this.adminProfilSehifesi.Size = new System.Drawing.Size(1062, 674);
+            this.adminProfilSehifesi.TabIndex = 4;
+            this.adminProfilSehifesi.Visible = false;
+            //
             // EsasForm
-            // 
-            AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            BackColor = System.Drawing.Color.FromArgb(243, 244, 246);
-            ClientSize = new System.Drawing.Size(1360, 800);
-            Controls.Add(pnlMezmun);
-            Controls.Add(pnlUst);
-            Controls.Add(pnlSol);
-            Font = new System.Drawing.Font("Segoe UI", 9F);
-            MinimumSize = new System.Drawing.Size(1200, 720);
-            Name = "EsasForm";
-            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            Text = "AutoRent — Avtomobil İcarəsi İdarəetmə Sistemi";
-            Load += EsasForm_Load;
-            pnlSol.ResumeLayout(false);
-            pnlSol.PerformLayout();
-            pnlUst.ResumeLayout(false);
-            pnlUst.PerformLayout();
-            pnlMezmun.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ResumeLayout(false);
+            //
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = AvtomobilIcaresi.Tema.Fon;
+            this.ClientSize = new System.Drawing.Size(1360, 800);
+            this.Controls.Add(this.pnlMezmun);
+            this.Controls.Add(this.pnlUst);
+            this.Controls.Add(this.pnlSol);
+            this.Font = new System.Drawing.Font(AvtomobilIcaresi.Tema.Yazi, 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.MinimumSize = new System.Drawing.Size(1200, 720);
+            this.Name = "EsasForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "AutoRent — Avtomobil İcarəsi İdarəetmə Sistemi";
+            this.Load += new System.EventHandler(this.EsasForm_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).EndInit();
+            this.pnlSol.ResumeLayout(false);
+            this.pnlSol.PerformLayout();
+            this.pnlUst.ResumeLayout(false);
+            this.pnlUst.PerformLayout();
+            this.pnlMezmun.ResumeLayout(false);
+            this.ResumeLayout(false);
         }
 
         #endregion
 
         private System.Windows.Forms.Panel pnlSol;
-        private System.Windows.Forms.Panel pnlGosterici;
+        private System.Windows.Forms.PictureBox pbLogo;
         private System.Windows.Forms.Label lblLogoAd;
         private System.Windows.Forms.Label lblLogoAlt;
         private System.Windows.Forms.Label lblMenyu;
+        private System.Windows.Forms.Panel pnlGosterici;
         private AvtomobilIcaresi.YumruDuyme btnIdarePaneli;
         private AvtomobilIcaresi.YumruDuyme btnMasinlar;
         private AvtomobilIcaresi.YumruDuyme btnMusteriler;
         private AvtomobilIcaresi.YumruDuyme btnIcareler;
+        private AvtomobilIcaresi.YumruDuyme btnAdminProfil;
         private AvtomobilIcaresi.YumruDuyme btnCixis;
         private System.Windows.Forms.Panel pnlUst;
         private System.Windows.Forms.Label lblSehifeBasligi;
@@ -405,6 +433,6 @@ namespace AvtomobilIcaresi
         private AvtomobilIcaresi.MasinlarSehifesi masinlarSehifesi;
         private AvtomobilIcaresi.MusterilerSehifesi musterilerSehifesi;
         private AvtomobilIcaresi.IcarelerSehifesi icarelerSehifesi;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private AvtomobilIcaresi.AdminProfilSehifesi adminProfilSehifesi;
     }
 }

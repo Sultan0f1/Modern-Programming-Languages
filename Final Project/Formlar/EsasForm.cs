@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -29,13 +30,23 @@ namespace AvtomobilIcaresi
             lblTarix.Text = DateTime.Today.ToString("dd MMMM yyyy, dddd", azerbaycanca);
             lblAdmin.Text = "👤  " + Verilenler.HazirkiIstifadeci;
 
+            // Profilində ad soyad yazılıbsa, istifadəçi adı əvəzinə onu göstəririk
+            foreach (string setir in File.ReadAllLines(Path.Combine(Verilenler.QovluqYolu, "istifadeciler.txt")))
+            {
+                string[] h = setir.Split('|');
+                if (h[0] == Verilenler.HazirkiIstifadeci && h.Length >= 7 && h[2] != "")
+                {
+                    lblAdmin.Text = "👤  " + h[2];
+                }
+            }
+
             btnIdarePaneli_Click(null, null);
         }
 
         // ============================================================
         // "İdarə paneli" DÜYMƏSİ:
         //   1) Bütün səhifələri gizlədirik
-        //   2) İdarə panelini göstəririk və rəqəmləri yeniləyirik
+        //   2) İdarə panelini göstəririk (görünən kimi özü rəqəmləri yeniləyir)
         //   3) Sarı zolağı bu düymənin yanına çəkirik
         //   4) Yuxarıdakı başlığı dəyişirik
         // ============================================================
@@ -45,8 +56,8 @@ namespace AvtomobilIcaresi
             masinlarSehifesi.Visible = false;
             musterilerSehifesi.Visible = false;
             icarelerSehifesi.Visible = false;
+            adminProfilSehifesi.Visible = false;
 
-            idarePaneliSehifesi.Yenile();
             idarePaneliSehifesi.Visible = true;
 
             pnlGosterici.Top = btnIdarePaneli.Top;
@@ -61,8 +72,8 @@ namespace AvtomobilIcaresi
             masinlarSehifesi.Visible = false;
             musterilerSehifesi.Visible = false;
             icarelerSehifesi.Visible = false;
+            adminProfilSehifesi.Visible = false;
 
-            masinlarSehifesi.Yenile();
             masinlarSehifesi.Visible = true;
 
             pnlGosterici.Top = btnMasinlar.Top;
@@ -77,13 +88,13 @@ namespace AvtomobilIcaresi
             masinlarSehifesi.Visible = false;
             musterilerSehifesi.Visible = false;
             icarelerSehifesi.Visible = false;
+            adminProfilSehifesi.Visible = false;
 
-            musterilerSehifesi.Yenile();
             musterilerSehifesi.Visible = true;
 
             pnlGosterici.Top = btnMusteriler.Top;
             lblSehifeBasligi.Text = "Müştərilər";
-            lblSehifeAlt.Text = "Qeydiyyatda olan bütün müştərilər";
+            lblSehifeAlt.Text = "Müştəri qeydiyyatı — yalnız burada yeni müştəri əlavə olunur";
         }
 
         // "İcarələr" DÜYMƏSİ: eyni addımlar, yalnız İcarələr səhifəsi açılır
@@ -93,13 +104,29 @@ namespace AvtomobilIcaresi
             masinlarSehifesi.Visible = false;
             musterilerSehifesi.Visible = false;
             icarelerSehifesi.Visible = false;
+            adminProfilSehifesi.Visible = false;
 
-            icarelerSehifesi.Yenile();
             icarelerSehifesi.Visible = true;
 
             pnlGosterici.Top = btnIcareler.Top;
             lblSehifeBasligi.Text = "İcarələr";
             lblSehifeAlt.Text = "Aktiv və bitmiş icarələr, maşının qaytarılması";
+        }
+
+        // "Profilim" DÜYMƏSİ: administratorun öz məlumatları və şifrəsi
+        private void btnAdminProfil_Click(object sender, EventArgs e)
+        {
+            idarePaneliSehifesi.Visible = false;
+            masinlarSehifesi.Visible = false;
+            musterilerSehifesi.Visible = false;
+            icarelerSehifesi.Visible = false;
+            adminProfilSehifesi.Visible = false;
+
+            adminProfilSehifesi.Visible = true;
+
+            pnlGosterici.Top = btnAdminProfil.Top;
+            lblSehifeBasligi.Text = "Profilim";
+            lblSehifeAlt.Text = "Əlaqə məlumatlarınız və şifrə";
         }
 
         // ============================================================

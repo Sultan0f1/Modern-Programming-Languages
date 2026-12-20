@@ -37,32 +37,41 @@ namespace AvtomobilIcaresi
                 }
             }
 
-            MusterileriDoldur();
+            // Müştəri siyahısını doldururuq (müştəri qeydiyyatı yalnız "Müştərilər" səhifəsindədir)
+            foreach (Musteri k in Verilenler.Musteriler)
+            {
+                cmbMusteri.Items.Add(k.AdSoyad + "  —  " + k.Telefon);
+            }
+
+            // Müştəri daxil olubsa, müştəri özü seçilir və dəyişdirilə bilmir
+            if (Verilenler.HazirkiMusteri != null)
+            {
+                cmbMusteri.SelectedIndex = Verilenler.Musteriler.IndexOf(Verilenler.HazirkiMusteri);
+                cmbMusteri.Enabled = false;
+                lblMusteri.Text = "Müştəri (siz)";
+                lblBaslig.Text = "İcarəyə al";
+                lblBasligAlt.Text = "Maşın və tarixləri seçin — məbləğ avtomatik hesablanır";
+            }
 
             // Maşın əvvəlcədən seçilibsə, onu siyahıda seçirik
+            // (bu, aşağıdakı cmbMasin_SelectedIndexChanged kodunu da işə salır)
             if (secilmisMasin != null)
             {
                 cmbMasin.SelectedIndex = movcudMasinlar.IndexOf(secilmisMasin);
             }
-
-            Hesabla();
         }
 
-        // Müştəri siyahısını doldurur
-        void MusterileriDoldur()
+        // ============================================================
+        // MAŞIN SEÇİLƏNDƏ və ya HƏR İKİ TARİXDƏN BİRİ DƏYİŞƏNDƏ
+        // (üçü də bu eyni kodu işlədir, Designer-də bağlanıb):
+        //   1) Gün sayını hesablayırıq (qaytarma tarixi - başlama tarixi, ən azı 1)
+        //   2) Maşın seçilibsə: adı, məlumatı və şəkli önizləmədə göstəririk
+        //   3) Endirim qaydası: 30 gün və çox 20%, 7 gün və çox 10%, daha az 0%
+        //   4) Ödəniləcək məbləği hesablayıb sağdakı xülasəyə yazırıq
+        // ============================================================
+        private void cmbMasin_SelectedIndexChanged(object sender, EventArgs e)
         {
-            cmbMusteri.Items.Clear();
-            foreach (Musteri m in Verilenler.Musteriler)
-            {
-                cmbMusteri.Items.Add(m.AdSoyad + "  —  " + m.Telefon);
-            }
-        }
-
-        // Gün sayını, endirimi və məbləği hesablayıb sağdakı xülasəyə yazır.
-        // Maşın və ya tarix dəyişəndə çağırılır.
-        void Hesabla()
-        {
-            // Gün sayı = qaytarma tarixi - başlama tarixi (ən azı 1 gün)
+            // 1. Gün sayı
             gunSayi = (dtpBitme.Value.Date - dtpBaslama.Value.Date).Days;
             if (gunSayi < 1)
             {
@@ -81,11 +90,47 @@ namespace AvtomobilIcaresi
                 return;
             }
 
-            // Seçilmiş maşını siyahıdan götürürük
             Masin masin = movcudMasinlar[cmbMasin.SelectedIndex];
 
+            // 2. Önizləmə (şəkli yalnız maşın dəyişəndə yenidən yükləyirik)
+            lblOnizlemeAd.Text = masin.Marka + " " + masin.Model;
+            lblOnizlemeMelumat.Text = masin.Il + " il  ·  " + masin.Reng + "\r\n" +
+                                      masin.NomreNisani + "\r\n" +
+                                      masin.Yanacaq + "  ·  " + masin.Transmissiya + "\r\n" +
+                                      masin.YerSayi + " oturacaq";
+
+            string yol = Path.Combine(Verilenler.SekilQovlugu, masin.SekilFayli);
+            if (masin.SekilFayli != "" && File.Exists(yol))
+            {
+                if (pbOnizleme.ImageLocation != yol)
+                {
+                    pbOnizleme.ImageLocation = yol;
+                }
+                lblOnizlemeSekilYoxdur.Visible = false;
+            }
+            else
+            {
+                pbOnizleme.ImageLocation = null;
+                lblOnizlemeSekilYoxdur.Visible = true;
+            }
+
+            // 3. Endirim faizi
+            int faiz;
+            if (gunSayi >= 30)
+            {
+                faiz = 20;
+            }
+            else if (gunSayi >= 7)
+            {
+                faiz = 10;
+            }
+            else
+            {
+                faiz = 0;
+            }
+
+            // 4. Məbləğ
             int araCem = masin.GunlukQiymet * gunSayi;       // endirimsiz məbləğ
-            int faiz = Verilenler.EndirimFaizi(gunSayi);     // 0, 10 və ya 20
             int endirim = araCem * faiz / 100;               // endirimin məbləği
             umumiMebleg = araCem - endirim;                  // ödəniləcək məbləğ
 
@@ -103,69 +148,9 @@ namespace AvtomobilIcaresi
         }
 
         // ============================================================
-        // MAŞIN SEÇİLƏNDƏ:
-        //   1) Maşının adı və məlumatı önizləmə panelində yazılır
-        //   2) Maşının şəkli göstərilir
-        //   3) Məbləğ yenidən hesablanır
-        // ============================================================
-        private void cmbMasin_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cmbMasin.SelectedIndex != -1)
-            {
-                Masin masin = movcudMasinlar[cmbMasin.SelectedIndex];
-
-                lblOnizlemeAd.Text = masin.Marka + " " + masin.Model;
-                lblOnizlemeMelumat.Text = masin.Il + " il  ·  " + masin.Reng + "\r\n" +
-                                          masin.NomreNisani + "\r\n" +
-                                          masin.Yanacaq + "  ·  " + masin.Transmissiya + "\r\n" +
-                                          masin.YerSayi + " oturacaq";
-
-                string yol = Verilenler.SekilYolu(masin.SekilFayli);
-                if (masin.SekilFayli != "" && File.Exists(yol))
-                {
-                    pbOnizleme.ImageLocation = yol;
-                    lblOnizlemeSekilYoxdur.Visible = false;
-                }
-                else
-                {
-                    pbOnizleme.ImageLocation = null;
-                    lblOnizlemeSekilYoxdur.Visible = true;
-                }
-            }
-            Hesabla();
-        }
-
-        // TARİXLƏRDƏN BİRİ DƏYİŞƏNDƏ: məbləğ yenidən hesablanır
-        private void dtpBaslama_ValueChanged(object sender, EventArgs e)
-        {
-            Hesabla();
-        }
-
-        private void dtpBitme_ValueChanged(object sender, EventArgs e)
-        {
-            Hesabla();
-        }
-
-        // ============================================================
-        // "+ Yeni" (müştəri) DÜYMƏSİ BASILANDA:
-        //   1) Müştəri əlavə etmə pəncərəsi açılır
-        //   2) Müştəri saxlanılsa, siyahı yenilənir
-        //   3) Yeni müştəri avtomatik seçilir
-        // ============================================================
-        private void btnYeniMusteri_Click(object sender, EventArgs e)
-        {
-            MusteriForm form = new MusteriForm(null);
-            if (form.ShowDialog() == DialogResult.OK)
-            {
-                MusterileriDoldur();
-                cmbMusteri.SelectedIndex = Verilenler.Musteriler.IndexOf(form.YaradilanMusteri);
-            }
-        }
-
-        // ============================================================
         // "İcarəni təsdiqlə" DÜYMƏSİ BASILANDA:
         //   1) Maşın və müştəri seçilib-seçilmədiyini yoxlayırıq
-        //   2) Qaytarma tarixi başlama tarixindən sonra olmalıdır
+        //   2) Tarixləri yoxlayırıq (başlama bu gündən əvvəl olmaz, qaytarma başlamadan sonra olmalıdır)
         //   3) Yeni icarə "qutusu" yaradıb məlumatları yazırıq
         //   4) İcarəni siyahıya əlavə edirik
         //   5) Maşının vəziyyətini "İcarədə" edirik
@@ -186,9 +171,16 @@ namespace AvtomobilIcaresi
             }
 
             // 2. Tarix yoxlaması
+            if (dtpBaslama.Value.Date < DateTime.Today)
+            {
+                MessageBox.Show("Başlama tarixi keçmişdə ola bilməz.", "Xəta");
+                dtpBaslama.Focus();
+                return;
+            }
             if (dtpBitme.Value.Date <= dtpBaslama.Value.Date)
             {
                 MessageBox.Show("Qaytarılma tarixi başlama tarixindən sonra olmalıdır.", "Xəta");
+                dtpBitme.Focus();
                 return;
             }
 
@@ -198,7 +190,13 @@ namespace AvtomobilIcaresi
 
             // 4. Yeni icarə
             Icare icare = new Icare();
-            icare.Id = Verilenler.YeniIcareId();
+            // Yeni Id: ən böyük Id + 1
+            int enBoyukId = 0;
+            foreach (Icare i in Verilenler.Icareler)
+            {
+                if (i.Id > enBoyukId) enBoyukId = i.Id;
+            }
+            icare.Id = enBoyukId + 1;
             icare.MasinId = masin.Id;
             icare.MusteriId = musteri.Id;
             icare.BaslamaTarixi = dtpBaslama.Value.Date;

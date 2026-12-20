@@ -17,13 +17,18 @@ namespace AvtomobilIcaresi
         }
 
         // ============================================================
-        // Cədvəli yeniləyir (səhifə açılanda və axtarış dəyişəndə çağırılır):
+        // SƏHİFƏ GÖRÜNƏNDƏ və AXTARIŞ XANASINA YAZANDA (Designer-də bağlanıb):
         //   1) Cədvəli təmizləyirik
         //   2) Hər müştəri üçün axtarışa uyğundursa, cədvələ sətir əlavə edirik
         //   3) Neçə müştəri tapıldığını yazırıq
         // ============================================================
-        public void Yenile()
+        private void MusterilerSehifesi_VisibleChanged(object sender, EventArgs e)
         {
+            if (this.Visible == false)
+            {
+                return;
+            }
+
             string axtaris = txtAxtaris.Text.Trim().ToLower();
 
             dgv.Rows.Clear();
@@ -55,23 +60,45 @@ namespace AvtomobilIcaresi
             lblSay.Text = say + " müştəri";
         }
 
-        // AXTARIŞ XANASINA YAZANDA: cədvəli yeniləyirik
-        private void txtAxtaris_TextChanged(object sender, EventArgs e)
-        {
-            Yenile();
-        }
-
         // ============================================================
-        // "+ Yeni müştəri" DÜYMƏSİ BASILANDA:
-        //   1) Boş müştəri pəncərəsi açılır
-        //   2) Müştəri saxlanılsa, cədvəl yenilənir
+        // "+ Qeydiyyat" DÜYMƏSİ BASILANDA (müştəri qeydiyyatı YALNIZ buradadır):
+        //   1) Boş qeydiyyat pəncərəsi açılır
+        //   2) Müştəri saxlanılsa, cədvəli yenidən doldururuq
         // ============================================================
         private void btnYeniMusteri_Click(object sender, EventArgs e)
         {
             MusteriForm form = new MusteriForm(null);
             if (form.ShowDialog() == DialogResult.OK)
             {
-                Yenile();
+                string axtaris = txtAxtaris.Text.Trim().ToLower();
+
+                dgv.Rows.Clear();
+                int say = 0;
+
+                foreach (Musteri musteri in Verilenler.Musteriler)
+                {
+                    string metn = (musteri.AdSoyad + " " + musteri.Telefon + " " + musteri.FinKod).ToLower();
+                    if (axtaris != "" && metn.Contains(axtaris) == false)
+                    {
+                        continue;
+                    }
+
+                    // Müştərinin neçə icarəsi olduğunu sayırıq
+                    int icareSayi = 0;
+                    foreach (Icare icare in Verilenler.Icareler)
+                    {
+                        if (icare.MusteriId == musteri.Id)
+                        {
+                            icareSayi++;
+                        }
+                    }
+
+                    dgv.Rows.Add(musteri.Id, musteri.AdSoyad, musteri.Telefon, musteri.FinKod,
+                                 musteri.SurucuVesiqesi, musteri.Email, icareSayi);
+                    say++;
+                }
+
+                lblSay.Text = say + " müştəri";
             }
         }
 
@@ -80,7 +107,7 @@ namespace AvtomobilIcaresi
         //   1) Cədvəldə müştəri seçilməyibsə, xəbərdarlıq edirik
         //   2) Seçilmiş sətrin Id-sinə görə müştərini tapırıq
         //   3) Müştəri pəncərəsi onun məlumatı ilə açılır
-        //   4) Saxlanılsa, cədvəl yenilənir
+        //   4) Saxlanılsa, cədvəli yenidən doldururuq
         // ============================================================
         private void btnDuzelis_Click(object sender, EventArgs e)
         {
@@ -90,13 +117,49 @@ namespace AvtomobilIcaresi
                 return;
             }
 
-            int id = Convert.ToInt32(dgv.SelectedRows[0].Cells["colId"].Value);
-            Musteri musteri = Verilenler.MusteriTap(id);
+            // Seçilmiş müştərini Id-yə görə tapırıq
+            int secilenId = Convert.ToInt32(dgv.SelectedRows[0].Cells["colId"].Value);
+            Musteri secilenMusteri = null;
+            foreach (Musteri m in Verilenler.Musteriler)
+            {
+                if (m.Id == secilenId)
+                {
+                    secilenMusteri = m;
+                }
+            }
 
-            MusteriForm form = new MusteriForm(musteri);
+            MusteriForm form = new MusteriForm(secilenMusteri);
             if (form.ShowDialog() == DialogResult.OK)
             {
-                Yenile();
+                string axtaris = txtAxtaris.Text.Trim().ToLower();
+
+                dgv.Rows.Clear();
+                int say = 0;
+
+                foreach (Musteri musteri in Verilenler.Musteriler)
+                {
+                    string metn = (musteri.AdSoyad + " " + musteri.Telefon + " " + musteri.FinKod).ToLower();
+                    if (axtaris != "" && metn.Contains(axtaris) == false)
+                    {
+                        continue;
+                    }
+
+                    // Müştərinin neçə icarəsi olduğunu sayırıq
+                    int icareSayi = 0;
+                    foreach (Icare icare in Verilenler.Icareler)
+                    {
+                        if (icare.MusteriId == musteri.Id)
+                        {
+                            icareSayi++;
+                        }
+                    }
+
+                    dgv.Rows.Add(musteri.Id, musteri.AdSoyad, musteri.Telefon, musteri.FinKod,
+                                 musteri.SurucuVesiqesi, musteri.Email, icareSayi);
+                    say++;
+                }
+
+                lblSay.Text = say + " müştəri";
             }
         }
 
@@ -114,7 +177,7 @@ namespace AvtomobilIcaresi
         //   1) Cədvəldə müştəri seçilməyibsə, xəbərdarlıq edirik
         //   2) Müştərinin aktiv icarəsi varsa, silməyə icazə vermirik
         //   3) "Əminsiniz?" sualı veririk
-        //   4) "Bəli" olsa, müştərini siyahıdan silirik, fayla yazırıq, cədvəli yeniləyirik
+        //   4) "Bəli" olsa, müştərini siyahıdan silirik, fayla yazırıq, cədvəli yenidən doldururuq
         // ============================================================
         private void btnSil_Click(object sender, EventArgs e)
         {
@@ -125,13 +188,20 @@ namespace AvtomobilIcaresi
                 return;
             }
 
-            int id = Convert.ToInt32(dgv.SelectedRows[0].Cells["colId"].Value);
-            Musteri musteri = Verilenler.MusteriTap(id);
+            int silinenId = Convert.ToInt32(dgv.SelectedRows[0].Cells["colId"].Value);
+            Musteri silinenMusteri = null;
+            foreach (Musteri m in Verilenler.Musteriler)
+            {
+                if (m.Id == silinenId)
+                {
+                    silinenMusteri = m;
+                }
+            }
 
             // 2. Aktiv icarə yoxlaması
-            foreach (Icare icare in Verilenler.Icareler)
+            foreach (Icare i in Verilenler.Icareler)
             {
-                if (icare.MusteriId == musteri.Id && icare.Aktivdir == true)
+                if (i.MusteriId == silinenMusteri.Id && i.Aktivdir == true)
                 {
                     MessageBox.Show("Bu müştərinin aktiv icarəsi var. Əvvəlcə maşını geri qəbul edin.", "Silmək olmur");
                     return;
@@ -139,13 +209,42 @@ namespace AvtomobilIcaresi
             }
 
             // 3-4. Sual və silmə
-            DialogResult cavab = MessageBox.Show(musteri.AdSoyad + " silinsin?", "Təsdiq",
+            DialogResult cavab = MessageBox.Show(silinenMusteri.AdSoyad + " silinsin?", "Təsdiq",
                                                  MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (cavab == DialogResult.Yes)
             {
-                Verilenler.Musteriler.Remove(musteri);
+                Verilenler.Musteriler.Remove(silinenMusteri);
                 Verilenler.Saxla();
-                Yenile();
+
+                string axtaris = txtAxtaris.Text.Trim().ToLower();
+
+                dgv.Rows.Clear();
+                int say = 0;
+
+                foreach (Musteri musteri in Verilenler.Musteriler)
+                {
+                    string metn = (musteri.AdSoyad + " " + musteri.Telefon + " " + musteri.FinKod).ToLower();
+                    if (axtaris != "" && metn.Contains(axtaris) == false)
+                    {
+                        continue;
+                    }
+
+                    // Müştərinin neçə icarəsi olduğunu sayırıq
+                    int icareSayi = 0;
+                    foreach (Icare icare in Verilenler.Icareler)
+                    {
+                        if (icare.MusteriId == musteri.Id)
+                        {
+                            icareSayi++;
+                        }
+                    }
+
+                    dgv.Rows.Add(musteri.Id, musteri.AdSoyad, musteri.Telefon, musteri.FinKod,
+                                 musteri.SurucuVesiqesi, musteri.Email, icareSayi);
+                    say++;
+                }
+
+                lblSay.Text = say + " müştəri";
             }
         }
 

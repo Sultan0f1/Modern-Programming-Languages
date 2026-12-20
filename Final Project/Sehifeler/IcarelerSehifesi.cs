@@ -14,10 +14,18 @@ namespace AvtomobilIcaresi
         public IcarelerSehifesi()
         {
             InitializeComponent();
+
+            // Müştəri daxil olubsa, maşını geri qəbul etmə düyməsi görünmür (bunu yalnız admin edir)
+            if (Verilenler.HazirkiMusteri != null)
+            {
+                btnQaytar.Visible = false;
+                btnYeniIcare.Text = "+  İcarə al";
+            }
         }
 
         // ============================================================
-        // Cədvəli yeniləyir (səhifə açılanda, axtarış və ya filtr dəyişəndə çağırılır):
+        // SƏHİFƏ GÖRÜNƏNDƏ, AXTARIŞ XANASINA YAZANDA və FİLTR DƏYİŞƏNDƏ
+        // (hamısı bu eyni kodu işlədir, Designer-də bağlanıb):
         //   1) Cədvəli təmizləyirik
         //   2) İcarələri sondan başa gəzirik (ən yeni yuxarıda olsun)
         //   3) Filtrə (Aktiv/Bitmiş) və axtarışa uyğun olmayanları atırıq
@@ -25,8 +33,13 @@ namespace AvtomobilIcaresi
         //   5) Statusun yazı rəngini seçirik (yaşıl/qırmızı/boz)
         //   6) Sayı və ümumi məbləği aşağıda yazırıq
         // ============================================================
-        public void Yenile()
+        private void IcarelerSehifesi_VisibleChanged(object sender, EventArgs e)
         {
+            if (this.Visible == false)
+            {
+                return;
+            }
+
             if (cmbFiltr.SelectedIndex == -1)
             {
                 cmbFiltr.SelectedIndex = 0;
@@ -38,6 +51,7 @@ namespace AvtomobilIcaresi
             int say = 0;
             int cem = 0;
 
+            // Sondan başa gəzirik ki, ən yeni icarə yuxarıda olsun
             for (int i = Verilenler.Icareler.Count - 1; i >= 0; i--)
             {
                 Icare icare = Verilenler.Icareler[i];
@@ -46,21 +60,27 @@ namespace AvtomobilIcaresi
                 if (cmbFiltr.SelectedIndex == 1 && icare.Aktivdir == false) continue;
                 if (cmbFiltr.SelectedIndex == 2 && icare.Aktivdir == true) continue;
 
-                // Maşın və müştərini tapırıq. Silinibsə "(silinib)" yazırıq.
-                Masin masin = Verilenler.MasinTap(icare.MasinId);
-                Musteri musteri = Verilenler.MusteriTap(icare.MusteriId);
+                // Müştəri daxil olubsa, yalnız öz icarələrini görür
+                if (Verilenler.HazirkiMusteri != null && icare.MusteriId != Verilenler.HazirkiMusteri.Id) continue;
 
+                // Maşın və müştərini Id-yə görə tapırıq. Silinibsə "(silinib)" yazırıq.
                 string masinAdi = "(silinib)";
                 string nomre = "-";
                 string musteriAdi = "(silinib)";
-                if (masin != null)
+                foreach (Masin m in Verilenler.Masinlar)
                 {
-                    masinAdi = masin.Marka + " " + masin.Model;
-                    nomre = masin.NomreNisani;
+                    if (m.Id == icare.MasinId)
+                    {
+                        masinAdi = m.Marka + " " + m.Model;
+                        nomre = m.NomreNisani;
+                    }
                 }
-                if (musteri != null)
+                foreach (Musteri k in Verilenler.Musteriler)
                 {
-                    musteriAdi = musteri.AdSoyad;
+                    if (k.Id == icare.MusteriId)
+                    {
+                        musteriAdi = k.AdSoyad;
+                    }
                 }
 
                 // Axtarış
@@ -100,29 +120,94 @@ namespace AvtomobilIcaresi
             lblCemi.Text = "Göstərilən icarələrin cəmi:  " + cem + " ₼";
         }
 
-        // AXTARIŞ XANASINA YAZANDA: cədvəli yeniləyirik
-        private void txtAxtaris_TextChanged(object sender, EventArgs e)
-        {
-            Yenile();
-        }
-
-        // FİLTR SİYAHISINDAN SEÇİM DƏYİŞƏNDƏ: cədvəli yeniləyirik
-        private void cmbFiltr_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Yenile();
-        }
-
         // ============================================================
         // "+ Yeni icarə" DÜYMƏSİ BASILANDA:
         //   1) İcarə pəncərəsi açılır (maşın seçilməmiş)
-        //   2) İcarə yaradılsa, cədvəl yenilənir
+        //   2) İcarə yaradılsa, cədvəli yenidən doldururuq
         // ============================================================
         private void btnYeniIcare_Click(object sender, EventArgs e)
         {
             IcareForm form = new IcareForm(null);
             if (form.ShowDialog() == DialogResult.OK)
             {
-                Yenile();
+                if (cmbFiltr.SelectedIndex == -1)
+                {
+                    cmbFiltr.SelectedIndex = 0;
+                }
+
+                string axtaris = txtAxtaris.Text.Trim().ToLower();
+
+                dgv.Rows.Clear();
+                int say = 0;
+                int cem = 0;
+
+                // Sondan başa gəzirik ki, ən yeni icarə yuxarıda olsun
+                for (int i = Verilenler.Icareler.Count - 1; i >= 0; i--)
+                {
+                    Icare icare = Verilenler.Icareler[i];
+
+                    // Filtr: 1 = Aktiv, 2 = Bitmiş
+                    if (cmbFiltr.SelectedIndex == 1 && icare.Aktivdir == false) continue;
+                    if (cmbFiltr.SelectedIndex == 2 && icare.Aktivdir == true) continue;
+
+                    // Müştəri daxil olubsa, yalnız öz icarələrini görür
+                    if (Verilenler.HazirkiMusteri != null && icare.MusteriId != Verilenler.HazirkiMusteri.Id) continue;
+
+                    // Maşın və müştərini Id-yə görə tapırıq. Silinibsə "(silinib)" yazırıq.
+                    string masinAdi = "(silinib)";
+                    string nomre = "-";
+                    string musteriAdi = "(silinib)";
+                    foreach (Masin m in Verilenler.Masinlar)
+                    {
+                        if (m.Id == icare.MasinId)
+                        {
+                            masinAdi = m.Marka + " " + m.Model;
+                            nomre = m.NomreNisani;
+                        }
+                    }
+                    foreach (Musteri k in Verilenler.Musteriler)
+                    {
+                        if (k.Id == icare.MusteriId)
+                        {
+                            musteriAdi = k.AdSoyad;
+                        }
+                    }
+
+                    // Axtarış
+                    string metn = (masinAdi + " " + nomre + " " + musteriAdi).ToLower();
+                    if (axtaris != "" && metn.Contains(axtaris) == false) continue;
+
+                    // Status yazısı
+                    string status;
+                    if (icare.Aktivdir == false)
+                    {
+                        status = "✔ Bitib";
+                    }
+                    else if (icare.BitmeTarixi.Date < DateTime.Today)
+                    {
+                        status = "⚠ Gecikir";
+                    }
+                    else
+                    {
+                        status = "● Aktiv";
+                    }
+
+                    int sira = dgv.Rows.Add(icare.Id, masinAdi, nomre, musteriAdi,
+                                            icare.BaslamaTarixi.ToString("dd.MM.yyyy"),
+                                            icare.BitmeTarixi.ToString("dd.MM.yyyy"),
+                                            icare.GunSayi, icare.UmumiMebleg + " ₼", status);
+
+                    // Statusun rəngi
+                    if (status == "✔ Bitib") dgv.Rows[sira].Cells["colStatus"].Style.ForeColor = Tema.YaziBoz;
+                    if (status == "⚠ Gecikir") dgv.Rows[sira].Cells["colStatus"].Style.ForeColor = Tema.QirmiziTund;
+                    if (status == "● Aktiv") dgv.Rows[sira].Cells["colStatus"].Style.ForeColor = Tema.YasilTund;
+
+                    say++;
+                    cem = cem + icare.UmumiMebleg;
+                }
+
+                lblSay.Text = say + " icarə";
+                lblCemi.Text = "Göstərilən icarələrin cəmi:  " + cem + " ₼";
             }
         }
 
@@ -133,7 +218,7 @@ namespace AvtomobilIcaresi
         //   3) İcarə artıq bitibsə, xəbərdarlıq edirik
         //   4) "Əminsiniz?" sualı veririk
         //   5) "Bəli" olsa: icarəni bitirik (Aktivdir = false), maşını yenidən "Mövcud" edirik
-        //   6) Fayla yazırıq və cədvəli yeniləyirik
+        //   6) Fayla yazırıq və cədvəli yenidən doldururuq
         // ============================================================
         private void btnQaytar_Click(object sender, EventArgs e)
         {
@@ -145,11 +230,18 @@ namespace AvtomobilIcaresi
             }
 
             // 2. İcarəni tapırıq
-            int id = Convert.ToInt32(dgv.SelectedRows[0].Cells["colId"].Value);
-            Icare icare = Verilenler.IcareTap(id);
+            int secilenId = Convert.ToInt32(dgv.SelectedRows[0].Cells["colId"].Value);
+            Icare secilenIcare = null;
+            foreach (Icare ic in Verilenler.Icareler)
+            {
+                if (ic.Id == secilenId)
+                {
+                    secilenIcare = ic;
+                }
+            }
 
             // 3. Artıq bitibmi?
-            if (icare.Aktivdir == false)
+            if (secilenIcare.Aktivdir == false)
             {
                 MessageBox.Show("Bu icarə artıq bitib.", "Diqqət");
                 return;
@@ -162,16 +254,97 @@ namespace AvtomobilIcaresi
             // 5-6. Qaytarma
             if (cavab == DialogResult.Yes)
             {
-                icare.Aktivdir = false;
+                secilenIcare.Aktivdir = false;
 
-                Masin masin = Verilenler.MasinTap(icare.MasinId);
-                if (masin != null)
+                foreach (Masin qaytarilan in Verilenler.Masinlar)
                 {
-                    masin.Veziyyet = "Mövcud";
+                    if (qaytarilan.Id == secilenIcare.MasinId)
+                    {
+                        qaytarilan.Veziyyet = "Mövcud";
+                    }
                 }
 
                 Verilenler.Saxla();
-                Yenile();
+
+                if (cmbFiltr.SelectedIndex == -1)
+                {
+                    cmbFiltr.SelectedIndex = 0;
+                }
+
+                string axtaris = txtAxtaris.Text.Trim().ToLower();
+
+                dgv.Rows.Clear();
+                int say = 0;
+                int cem = 0;
+
+                // Sondan başa gəzirik ki, ən yeni icarə yuxarıda olsun
+                for (int i = Verilenler.Icareler.Count - 1; i >= 0; i--)
+                {
+                    Icare icare = Verilenler.Icareler[i];
+
+                    // Filtr: 1 = Aktiv, 2 = Bitmiş
+                    if (cmbFiltr.SelectedIndex == 1 && icare.Aktivdir == false) continue;
+                    if (cmbFiltr.SelectedIndex == 2 && icare.Aktivdir == true) continue;
+
+                    // Müştəri daxil olubsa, yalnız öz icarələrini görür
+                    if (Verilenler.HazirkiMusteri != null && icare.MusteriId != Verilenler.HazirkiMusteri.Id) continue;
+
+                    // Maşın və müştərini Id-yə görə tapırıq. Silinibsə "(silinib)" yazırıq.
+                    string masinAdi = "(silinib)";
+                    string nomre = "-";
+                    string musteriAdi = "(silinib)";
+                    foreach (Masin m in Verilenler.Masinlar)
+                    {
+                        if (m.Id == icare.MasinId)
+                        {
+                            masinAdi = m.Marka + " " + m.Model;
+                            nomre = m.NomreNisani;
+                        }
+                    }
+                    foreach (Musteri k in Verilenler.Musteriler)
+                    {
+                        if (k.Id == icare.MusteriId)
+                        {
+                            musteriAdi = k.AdSoyad;
+                        }
+                    }
+
+                    // Axtarış
+                    string metn = (masinAdi + " " + nomre + " " + musteriAdi).ToLower();
+                    if (axtaris != "" && metn.Contains(axtaris) == false) continue;
+
+                    // Status yazısı
+                    string status;
+                    if (icare.Aktivdir == false)
+                    {
+                        status = "✔ Bitib";
+                    }
+                    else if (icare.BitmeTarixi.Date < DateTime.Today)
+                    {
+                        status = "⚠ Gecikir";
+                    }
+                    else
+                    {
+                        status = "● Aktiv";
+                    }
+
+                    int sira = dgv.Rows.Add(icare.Id, masinAdi, nomre, musteriAdi,
+                                            icare.BaslamaTarixi.ToString("dd.MM.yyyy"),
+                                            icare.BitmeTarixi.ToString("dd.MM.yyyy"),
+                                            icare.GunSayi, icare.UmumiMebleg + " ₼", status);
+
+                    // Statusun rəngi
+                    if (status == "✔ Bitib") dgv.Rows[sira].Cells["colStatus"].Style.ForeColor = Tema.YaziBoz;
+                    if (status == "⚠ Gecikir") dgv.Rows[sira].Cells["colStatus"].Style.ForeColor = Tema.QirmiziTund;
+                    if (status == "● Aktiv") dgv.Rows[sira].Cells["colStatus"].Style.ForeColor = Tema.YasilTund;
+
+                    say++;
+                    cem = cem + icare.UmumiMebleg;
+                }
+
+                lblSay.Text = say + " icarə";
+                lblCemi.Text = "Göstərilən icarələrin cəmi:  " + cem + " ₼";
+
                 MessageBox.Show("Maşın geri qəbul edildi və yenidən mövcuddur.", "Uğurlu");
             }
         }
